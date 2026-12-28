@@ -34,9 +34,10 @@ import EnquiryForm from "../components/EnquiryForm.astro";
   </section>
 
   <!-- Contact Info + Form -->
-  <section class="py-16 md:py-24 px-4 md:px-8 max-w-[1280px] mx-auto">
-    <div class="bg-surface-container-lowest rounded-xl shadow-sm border border-border-gray overflow-hidden">
-      <div class="grid grid-cols-1 lg:grid-cols-5">
+  <section class="py-16 md:py-24 px-4 md:px-8 bg-[#e9f1eb]">
+    <div class="max-w-[1280px] mx-auto">
+    <div class="bezel-light shadow-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-5 rounded-[26px] overflow-hidden bg-surface-container-lowest">
         <!-- Contact Info -->
         <div class="order-2 lg:order-1 lg:col-span-2 bg-surface-container-low p-6 md:p-10 flex flex-col justify-between">
           <div>
@@ -46,7 +47,7 @@ import EnquiryForm from "../components/EnquiryForm.astro";
             </p>
             <div class="space-y-6">
               <div class="flex items-center gap-4">
-                <div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-primary-container">
+                <div class="w-10 h-10 rounded-full glass-light flex items-center justify-center text-primary-container">
                   <Icon name="location_on" />
                 </div>
                 <div>
@@ -56,7 +57,7 @@ import EnquiryForm from "../components/EnquiryForm.astro";
                 </div>
               </div>
               <div class="flex items-center gap-4">
-                <div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-primary-container">
+                <div class="w-10 h-10 rounded-full glass-light flex items-center justify-center text-primary-container">
                   <Icon name="mail" />
                 </div>
                 <div>
@@ -68,7 +69,7 @@ import EnquiryForm from "../components/EnquiryForm.astro";
                 </div>
               </div>
               <div class="flex items-center gap-4">
-                <div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-primary-container">
+                <div class="w-10 h-10 rounded-full glass-light flex items-center justify-center text-primary-container">
                   <Icon name="call" />
                 </div>
                 <div>
@@ -91,7 +92,8 @@ import EnquiryForm from "../components/EnquiryForm.astro";
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
 </Layout>
 

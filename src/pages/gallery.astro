@@ -167,7 +167,8 @@ const initiatives = [
   </section>
 
   <!-- Awards & Recognitions -->
-  <section class="py-16 md:py-24 px-4 md:px-8 max-w-[1280px] mx-auto">
+  <section class="py-16 md:py-24 px-4 md:px-8 bg-[#e9f1eb]">
+    <div class="max-w-[1280px] mx-auto">
     <div class="text-center mb-12">
       <span class="text-sm uppercase tracking-widest text-primary font-semibold block mb-2">Achievements</span>
       <h2 class="text-3xl md:text-4xl font-bold text-primary">Awards & Recognitions</h2>
@@ -177,7 +178,7 @@ const initiatives = [
     </div>
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
       {awards.map((award) => (
-        <div class="group bg-surface-container-lowest rounded-xl overflow-hidden border border-border-gray shadow-sm hover:shadow-lg transition-[box-shadow] duration-200">
+        <div class="group card-pop rounded-xl overflow-hidden hover:shadow-lg transition-[box-shadow] duration-200">
           <div class="aspect-square bg-surface-container-low relative overflow-hidden">
             <img
               src={award.src}
@@ -189,10 +190,11 @@ const initiatives = [
         </div>
       ))}
     </div>
-  </section>
+  </div>
+</section>
 
   <!-- Our Initiatives -->
-  <section class="py-16 md:py-24 px-4 md:px-8 bg-surface-gray">
+  <section class="py-16 md:py-24 px-4 md:px-8 bg-white">
     <div class="max-w-[1280px] mx-auto">
       <div class="text-center mb-12">
         <span class="text-sm uppercase tracking-widest text-primary font-semibold block mb-2">Making a Difference</span>
@@ -208,7 +210,7 @@ const initiatives = [
           {init.description && <p class="text-base text-on-surface-variant mb-6 ml-1 leading-relaxed">{init.description}</p>}
           <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
             {init.items.map((item) => (
-              <div class="group bg-surface-container-lowest rounded-xl overflow-hidden border border-border-gray shadow-sm hover:shadow-lg transition-[box-shadow] duration-200">
+              <div class="group card-pop rounded-xl overflow-hidden hover:shadow-lg transition-[box-shadow] duration-200">
                 {item.video ? (
                   <div class="aspect-[4/3] bg-surface-container-low relative overflow-hidden">
                     <video
