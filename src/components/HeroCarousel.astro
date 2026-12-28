@@ -20,7 +20,7 @@ const images = [
       height={img.h}
       loading={i === 0 ? "eager" : "lazy"}
       fetchpriority={i === 0 ? "high" : undefined}
-      class="hero-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000"
+      class="hero-slide absolute inset-0 w-full h-full object-cover"
       style={`opacity: ${i === 0 ? 1 : 0}`}
     />
   ))}
@@ -35,6 +35,11 @@ const images = [
   </button>
 </div>
 
+<style>
+  .hero-slide { transition: opacity 1000ms cubic-bezier(0.23, 1, 0.32, 1), filter 300ms ease-out; }
+  .hero-slide.crossfading { filter: blur(2px); }
+</style>
+
 <script>
   var slides = document.querySelectorAll(".hero-slide");
   var current = 0;
@@ -42,9 +47,19 @@ const images = [
   var interval;
   var manualPaused = false;
   var hoverPaused = false;
-  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var heroMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var reducedMotion = heroMq.matches;
 
+  var crossfadeTimer;
   function showSlide(index) {
+    if (index !== current) {
+      if (slides[current]) slides[current].classList.add("crossfading");
+      if (slides[index]) slides[index].classList.add("crossfading");
+      if (crossfadeTimer) clearTimeout(crossfadeTimer);
+      crossfadeTimer = setTimeout(() => {
+        for (var j = 0; j < slides.length; j++) slides[j].classList.remove("crossfading");
+      }, 300);
+    }
     for (var i = 0; i < slides.length; i++) {
       slides[i].style.opacity = i === index ? "1" : "0";
     }
@@ -61,6 +76,8 @@ const images = [
       interval = setInterval(nextSlide, 4000);
     }
   }
+
+  heroMq.addEventListener("change", (e) => { reducedMotion = e.matches; startHero(); });
 
   var toggle = document.getElementById("hero-toggle");
   toggle?.addEventListener("click", () => {

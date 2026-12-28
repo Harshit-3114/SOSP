@@ -24,28 +24,52 @@ export function LogoCarousel() {
   const paused = useRef(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const controlsRef = useRef<ReturnType<typeof animate> | null>(null);
+  const lastHalfWidthRef = useRef(0);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const startAnimation = () => {
+      if (mq.matches) return;
+      if (paused.current) return;
       if (containerRef.current) {
         const track = containerRef.current.firstChild as HTMLElement;
         if (track) {
           const halfWidth = track.scrollWidth / 2;
+          if (!halfWidth) return;
+          lastHalfWidthRef.current = halfWidth;
+          const current = x.get();
+          const start = ((current % halfWidth) - halfWidth) % halfWidth;
+          if (start !== current) x.set(start);
           if (controlsRef.current) controlsRef.current.stop();
-          controlsRef.current = animate(x, [0, -halfWidth], {
-            duration: 20,
+          const remainingDistance = halfWidth - Math.abs(start);
+          controlsRef.current = animate(x, [start, -halfWidth], {
+            duration: 20 * (remainingDistance / halfWidth),
             ease: "linear",
-            repeat: Infinity,
-            repeatType: "loop",
+            onComplete: () => {
+              if (!paused.current) startAnimation();
+            },
           });
         }
       }
     };
 
     startAnimation();
-    const observer = new ResizeObserver(startAnimation);
+
+    let resizeTimer: ReturnType<typeof setTimeout> | undefined;
+    const handleResize = () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (!containerRef.current) return;
+        const track = containerRef.current.firstChild as HTMLElement;
+        if (!track) return;
+        const halfWidth = track.scrollWidth / 2;
+        if (!halfWidth) return;
+        if (Math.abs(halfWidth - lastHalfWidthRef.current) <= 1) return;
+        lastHalfWidthRef.current = halfWidth;
+        startAnimation();
+      }, 150);
+    };
+    const observer = new ResizeObserver(handleResize);
     if (containerRef.current) observer.observe(containerRef.current);
 
     const handlePause = () => {
@@ -57,6 +81,15 @@ export function LogoCarousel() {
       startAnimation();
     };
 
+    const handleMqChange = (e: MediaQueryListEvent) => {
+      if (e.matches) {
+        controlsRef.current?.stop();
+      } else if (!paused.current) {
+        startAnimation();
+      }
+    };
+    mq.addEventListener("change", handleMqChange);
+
     const el = containerRef.current;
     el?.addEventListener("mouseenter", handlePause);
     el?.addEventListener("mouseleave", handleResume);
@@ -64,6 +97,8 @@ export function LogoCarousel() {
     el?.addEventListener("focusout", handleResume);
 
     return () => {
+      mq.removeEventListener("change", handleMqChange);
+      clearTimeout(resizeTimer);
       observer.disconnect();
       controlsRef.current?.stop();
       el?.removeEventListener("mouseenter", handlePause);

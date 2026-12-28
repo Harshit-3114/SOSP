@@ -46,7 +46,7 @@ import Layout from "../layouts/Layout.astro";
           <p class="text-base text-on-surface-variant leading-relaxed mb-6">
             These drums have replaced the traditional wooden drums in the wire and cable industry. They are definitely more solid and durable compared to wooden reels. The life of corrugated steel drums is longer and thus the expense for the user is less compared to those users of wooden or plastic reels.
           </p>
-          <a href="/contact?product=corrugated-steel-cable-drum" class="inline-flex items-center gap-2 bg-success-green text-white text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary transition-all duration-200">
+          <a href="/contact?product=corrugated-steel-cable-drum" class="inline-flex items-center gap-2 bg-success-green text-white text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary transition-[background-color,transform,scale] duration-200">
             <Icon name="request_quote" class="text-lg" />
             Enquire Now
           </a>
@@ -62,7 +62,7 @@ import Layout from "../layouts/Layout.astro";
           <p class="text-base text-on-surface-variant leading-relaxed mb-6">
             Manufactured to exact customer specifications, our process drums integrate seamlessly into existing production lines. The galvanized framework provides enhanced stability and strength, ensuring both the cable and drum are properly maintained throughout the manufacturing process.
           </p>
-          <a href="/contact?product=process-drum" class="inline-flex items-center gap-2 bg-success-green text-white text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary transition-all duration-200">
+          <a href="/contact?product=process-drum" class="inline-flex items-center gap-2 bg-success-green text-white text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary transition-[background-color,transform,scale] duration-200">
             <Icon name="request_quote" class="text-lg" />
             Enquire Now
           </a>
@@ -88,7 +88,7 @@ import Layout from "../layouts/Layout.astro";
           <p class="text-base text-on-surface-variant leading-relaxed mb-6">
             Available with galvanized finish for superior corrosion resistance and long service life, our M.S tie rods are engineered to meet the demanding requirements of the cable industry. They are designed for easy installation and reliable performance across all drum sizes.
           </p>
-          <a href="/contact?product=ms-tie-rod" class="inline-flex items-center gap-2 bg-success-green text-white text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary transition-all duration-200">
+          <a href="/contact?product=ms-tie-rod" class="inline-flex items-center gap-2 bg-success-green text-white text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary transition-[background-color,transform,scale] duration-200">
             <Icon name="request_quote" class="text-lg" />
             Enquire Now
           </a>
@@ -104,7 +104,7 @@ import Layout from "../layouts/Layout.astro";
           <p class="text-base text-on-surface-variant leading-relaxed mb-6">
             Designed for cost-effective performance, our hybrid drums offer excellent impact resistance and dimensional stability across varied environmental conditions. They are an ideal choice for manufacturers seeking to optimize shipping costs while maintaining the reliability and protection that steel packaging is known for.
           </p>
-          <a href="/contact?product=hybrid-drum" class="inline-flex items-center gap-2 bg-success-green text-white text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary transition-all duration-200">
+          <a href="/contact?product=hybrid-drum" class="inline-flex items-center gap-2 bg-success-green text-white text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary transition-[background-color,transform,scale] duration-200">
             <Icon name="request_quote" class="text-lg" />
             Enquire Now
           </a>
@@ -130,7 +130,7 @@ import Layout from "../layouts/Layout.astro";
           <p class="text-base text-on-surface-variant leading-relaxed mb-6">
             Our export-quality drums are designed for safe ocean freight and container loading, with low-weight construction that matches the cost efficiency of wooden drums while delivering superior durability and reusability.
           </p>
-          <a href="/contact?product=export-drum" class="inline-flex items-center gap-2 bg-success-green text-white text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary transition-all duration-200">
+          <a href="/contact?product=export-drum" class="inline-flex items-center gap-2 bg-success-green text-white text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary transition-[background-color,transform,scale] duration-200">
             <Icon name="request_quote" class="text-lg" />
             Enquire Now
           </a>
@@ -146,7 +146,7 @@ import Layout from "../layouts/Layout.astro";
           <p class="text-base text-on-surface-variant leading-relaxed mb-6">
             By choosing refurbished drums, customers benefit from significant cost savings while supporting a circular economy. This sustainable approach extends the lifecycle of steel drums, reducing waste and raw material consumption.
           </p>
-          <a href="/contact?product=refurbished-drum" class="inline-flex items-center gap-2 bg-success-green text-white text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary transition-all duration-200">
+          <a href="/contact?product=refurbished-drum" class="inline-flex items-center gap-2 bg-success-green text-white text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary transition-[background-color,transform,scale] duration-200">
             <Icon name="request_quote" class="text-lg" />
             Enquire Now
           </a>
@@ -163,8 +163,8 @@ import Layout from "../layouts/Layout.astro";
   <!-- Export Quality -->
   <section class="py-16 px-4 md:px-8 max-w-[1280px] mx-auto">
     <div class="bg-primary rounded-2xl p-10 md:p-12 text-white relative overflow-hidden shadow-lg border border-primary-container">
-      <div class="absolute -right-20 -top-20 w-80 h-80 rounded-full bg-secondary opacity-20 blur-3xl"></div>
-      <div class="absolute -left-20 -bottom-20 w-80 h-80 rounded-full bg-success-green opacity-10 blur-3xl"></div>
+      <div class="absolute -right-20 -top-20 w-80 h-80 rounded-full opacity-20" style="background: radial-gradient(closest-side, var(--color-secondary), transparent);"></div>
+      <div class="absolute -left-20 -bottom-20 w-80 h-80 rounded-full opacity-10" style="background: radial-gradient(closest-side, var(--color-success-green), transparent);"></div>
       <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
         <div>
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded border border-white/20 text-white text-xs uppercase tracking-wider font-semibold mb-4">
@@ -177,22 +177,22 @@ import Layout from "../layouts/Layout.astro";
           </p>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-          <div class="bg-white/5 backdrop-blur-sm p-4 sm:p-5 rounded-lg border border-white/10 hover:bg-white/10 transition-colors">
+          <div class="bg-white/5 p-4 sm:p-5 rounded-lg border border-white/10 hover:bg-white/10 transition-colors">
             <Icon name="verified" class="text-white mb-3 text-3xl" />
             <div class="text-sm font-bold mb-1">ISO Certified</div>
             <div class="text-xs text-on-primary/70">TUV Rheinland approved quality management</div>
           </div>
-          <div class="bg-white/5 backdrop-blur-sm p-4 sm:p-5 rounded-lg border border-white/10 hover:bg-white/10 transition-colors sm:mt-6">
+          <div class="bg-white/5 p-4 sm:p-5 rounded-lg border border-white/10 hover:bg-white/10 transition-colors sm:mt-6">
             <Icon name="anchor" class="text-white mb-3 text-3xl" />
             <div class="text-sm font-bold mb-1">Sea-Worthy</div>
             <div class="text-xs text-on-primary/70">Engineered for safe ocean freight and container loading</div>
           </div>
-          <div class="bg-white/5 backdrop-blur-sm p-4 sm:p-5 rounded-lg border border-white/10 hover:bg-white/10 transition-colors">
+          <div class="bg-white/5 p-4 sm:p-5 rounded-lg border border-white/10 hover:bg-white/10 transition-colors">
             <Icon name="weight" class="text-white mb-3 text-3xl" />
             <div class="text-sm font-bold mb-1">Optimum Weight</div>
             <div class="text-xs text-on-primary/70">Low-weight design matching cost of wooden drums</div>
           </div>
-          <div class="bg-white/5 backdrop-blur-sm p-4 sm:p-5 rounded-lg border border-white/10 hover:bg-white/10 transition-colors sm:mt-6">
+          <div class="bg-white/5 p-4 sm:p-5 rounded-lg border border-white/10 hover:bg-white/10 transition-colors sm:mt-6">
             <Icon name="recycling" class="text-white mb-3 text-3xl" />
             <div class="text-sm font-bold mb-1">Fully Recyclable</div>
             <div class="text-xs text-on-primary/70">100% steel — infinitely recyclable with zero waste</div>

@@ -72,18 +72,22 @@ const faqs = [
   <section class="py-16 md:py-24 px-4 md:px-8 max-w-[860px] mx-auto">
     <div class="space-y-4">
       {faqs.map((faq, i) => (
-        <details class="group bg-surface-container-lowest rounded-xl border border-border-gray overflow-hidden transition-all duration-200 open:shadow-md">
+        <details class="group bg-surface-container-lowest rounded-xl border border-border-gray overflow-hidden transition-[box-shadow] duration-200 open:shadow-md">
           <summary class="flex items-center justify-between gap-4 p-5 md:p-6 cursor-pointer list-none text-base md:text-lg font-semibold text-primary hover:text-primary-container transition-colors">
             <span>{faq.q}</span>
             <Icon name="expand_more" class="text-primary-container transition-transform duration-300 group-open:rotate-180 shrink-0" />
           </summary>
-          <div class="px-5 md:px-6 pb-5 md:pb-6">
-            <p class="text-base text-on-surface-variant leading-relaxed">{faq.a}</p>
-          </div>
+          <div class="faq-answer"><div class="overflow-hidden px-5 md:px-6 pb-5 md:pb-6"><p class="text-base text-on-surface-variant leading-relaxed">{faq.a}</p></div></div>
         </details>
       ))}
     </div>
   </section>
+
+  <style>
+    .faq-answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 250ms cubic-bezier(0.23, 1, 0.32, 1); }
+    details[open] .faq-answer { grid-template-rows: 1fr; }
+    .faq-answer > div { min-height: 0; }
+  </style>
 
   <script type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",

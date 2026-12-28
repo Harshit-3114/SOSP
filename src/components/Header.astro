@@ -19,7 +19,7 @@ const isActive = (href: string) => {
 ---
 
 <header class="fixed top-0 w-full z-50" style="padding-top: env(safe-area-inset-top, 0px);">
-  <div class="bg-primary text-white text-xs font-semibold uppercase tracking-wider overflow-hidden h-9 flex items-center relative z-50">
+  <div class="ticker-bar bg-primary text-white text-xs font-semibold uppercase tracking-wider overflow-hidden h-9 flex items-center relative z-50">
     <div class="ticker-track flex whitespace-nowrap">
       <span class="mx-8">OUR MOTTO IS SAVE WOOD, GO GREEN BY USING OUR ECO-FRIENDLY STEEL CABLE DRUMS</span>
       <span class="mx-8">STEEL CABLE DRUMS ARE REUSABLE UP TO 3 TIMES</span>
@@ -65,7 +65,7 @@ const isActive = (href: string) => {
     <a
       href="/brochure.pdf"
       data-brochure="header_desktop"
-      class="hidden md:inline-flex border border-primary text-primary text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary/5 transition-all duration-200 items-center gap-1.5"
+      class="hidden md:inline-flex border border-primary text-primary text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary/5 transition-[background-color,transform,scale] duration-200 items-center gap-1.5"
       download
     >
       <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
@@ -73,7 +73,7 @@ const isActive = (href: string) => {
     </a>
     <a
       href="/contact"
-      class="hidden md:inline-flex bg-success-green text-white text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary transition-all duration-200"
+      class="pressable hidden md:inline-flex bg-success-green text-white text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary transition-[background-color,transform,scale] duration-200"
     >
       Get a Quote
     </a>
@@ -83,9 +83,9 @@ const isActive = (href: string) => {
     </button>
   </div>
 
-  <div id="mobile-overlay" class="hidden fixed inset-0 bg-black/40 z-40 md:hidden transition-opacity duration-300 opacity-0"></div>
+  <div id="mobile-overlay" class="hidden fixed inset-0 bg-black/40 z-40 md:hidden transition-opacity duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] opacity-0"></div>
 
-  <div id="mobile-menu" class="hidden md:hidden relative z-50 max-h-[calc(100dvh-116px)] overflow-y-auto overscroll-contain bg-surface-container-lowest border-t border-border-gray shadow-xl transition-all duration-300 -translate-y-2 opacity-0">
+  <div id="mobile-menu" class="hidden md:hidden relative z-50 max-h-[calc(100dvh-116px)] overflow-y-auto overscroll-contain bg-surface-container-lowest border-t border-border-gray shadow-xl transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] -translate-y-2 opacity-0 scale-[0.97] [transform-origin:top_right]">
     <div class="px-4 py-6 space-y-1">
       {navLinks.map((link) => (
         <a
@@ -101,7 +101,7 @@ const isActive = (href: string) => {
         <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
         Brochure
       </a>
-      <a href="/contact" class="block mt-2 bg-success-green text-white text-center font-semibold px-6 py-4 rounded-lg uppercase tracking-wider">
+      <a href="/contact" class="pressable block mt-2 bg-success-green text-white text-center font-semibold px-6 py-4 rounded-lg uppercase tracking-wider">
         Get a Quote
       </a>
     </div>
@@ -159,13 +159,16 @@ const isActive = (href: string) => {
   const btn = document.getElementById("mobile-menu-btn");
   const menu = document.getElementById("mobile-menu");
   const overlay = document.getElementById("mobile-overlay");
+  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let closeTimer;
   function openMenu() {
+    clearTimeout(closeTimer);
     btn.setAttribute("aria-expanded", "true");
     overlay.classList.remove("hidden");
     menu.classList.remove("hidden");
     requestAnimationFrame(() => {
       overlay.classList.remove("opacity-0");
-      menu.classList.remove("-translate-y-2", "opacity-0");
+      menu.classList.remove("-translate-y-2", "opacity-0", "scale-[0.97]");
       document.body.style.overflow = "hidden";
     });
   }
@@ -173,12 +176,14 @@ const isActive = (href: string) => {
   function closeMenu() {
     btn.setAttribute("aria-expanded", "false");
     overlay.classList.add("opacity-0");
-    menu.classList.add("-translate-y-2", "opacity-0");
-    setTimeout(() => {
+    menu.classList.add("-translate-y-2", "opacity-0", "scale-[0.97]");
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(() => {
+      if (btn.getAttribute("aria-expanded") === "true") return;
       overlay.classList.add("hidden");
       menu.classList.add("hidden");
       document.body.style.overflow = "";
-    }, 300);
+    }, reduceMotion ? 0 : 300);
   }
 
   if (btn && menu && overlay) {

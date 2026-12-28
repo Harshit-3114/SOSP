@@ -5,6 +5,7 @@ import {
   type Transition,
   type UseInViewOptions,
   useInView,
+  useReducedMotion,
   type Variant,
 } from "framer-motion";
 import { type ReactNode, useRef, useState, useEffect } from "react";
@@ -35,6 +36,7 @@ export function ScrollReveal({
   once = true,
 }: ScrollRevealProps) {
   const ref = useRef(null);
+  const reduce = useReducedMotion();
   const isInView = useInView(ref, viewOptions);
   const [isClient, setIsClient] = useState(false);
   const [isViewed, setIsViewed] = useState(false);
@@ -47,8 +49,8 @@ export function ScrollReveal({
 
   // SSR: always visible (no opacity:0 in static HTML)
   // Client: hidden until scrolled into view, then animated visible
-  const animateState = isClient ? (isInView || isViewed ? "visible" : "hidden") : "visible";
-  const initialState = isClient ? "hidden" : undefined;
+  const animateState = reduce ? "visible" : isClient ? (isInView || isViewed ? "visible" : "hidden") : "visible";
+  const initialState = reduce ? "visible" : isClient ? "hidden" : undefined;
 
   return (
     <MotionComponent
@@ -58,7 +60,7 @@ export function ScrollReveal({
         if (once) setIsViewed(true);
       }}
       ref={ref}
-      transition={transition ?? { duration: 0.6, ease: "easeOut" }}
+      transition={reduce ? { duration: 0 } : transition ?? { duration: 0.6, ease: "easeOut" }}
       variants={variants}
     >
       {children}

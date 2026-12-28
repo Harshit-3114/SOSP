@@ -176,7 +176,7 @@ const pageTitle = title === "Home"
       href={`https://wa.me/${import.meta.env.PUBLIC_WHATSAPP_NUMBER || '919662144062'}?text=${encodeURIComponent('Hi Shree Om Sai Packaging, I have an inquiry about steel cable drums.')}`}
       target="_blank"
       rel="noopener noreferrer"
-      class="fixed bottom-[calc(6rem+env(safe-area-inset-bottom,0px))] right-4 md:right-auto md:bottom-6 md:left-6 w-14 h-14 bg-[#128C7E] hover:bg-[#0b6e4f] text-white rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 z-40 hover:-translate-y-1"
+      class="pressable fixed bottom-[calc(6rem+env(safe-area-inset-bottom,0px))] right-4 md:right-auto md:bottom-6 md:left-6 w-14 h-14 bg-[#128C7E] hover:bg-[#0b6e4f] text-white rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-[transform,opacity,background-color,box-shadow,scale] duration-300 z-40 hover:-translate-y-1"
       aria-label="Chat on WhatsApp"
     >
       <svg viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7">
@@ -185,7 +185,7 @@ const pageTitle = title === "Home"
     </a>
     <button
       id="back-to-top"
-      class="fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] right-4 md:bottom-6 md:right-6 w-14 h-14 bg-success-green hover:bg-primary text-white rounded-full flex items-center justify-center shadow-lg transition-all duration-300 z-40 opacity-0 translate-y-4 pointer-events-none"
+      class="pressable fixed bottom-[calc(1rem+env(safe-area-inset-bottom,0px))] right-4 md:bottom-6 md:right-6 w-14 h-14 bg-success-green hover:bg-primary text-white rounded-full flex items-center justify-center shadow-lg transition-[transform,opacity,background-color,scale] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] z-40 opacity-0 translate-y-4 pointer-events-none"
       aria-label="Back to top"
     >
       <Icon name="expand_less" />
@@ -198,7 +198,7 @@ const pageTitle = title === "Home"
   if (backToTop) {
     let ticking = false;
     backToTop.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     });
     window.addEventListener("scroll", () => {
       if (!ticking) {

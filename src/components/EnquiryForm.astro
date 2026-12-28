@@ -17,18 +17,18 @@ const whatsapp = `https://wa.me/${import.meta.env.PUBLIC_WHATSAPP_NUMBER || "919
     <label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
   </div>
 
-  <p id={`${formId}-chip`} class="hidden bg-primary/5 border border-primary/20 text-primary text-sm font-semibold rounded-lg px-4 py-3">
+  <p id={`${formId}-chip`} class="hidden transition-[opacity,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] opacity-0 translate-y-1 bg-primary/5 border border-primary/20 text-primary text-sm font-semibold rounded-lg px-4 py-3">
     Enquiring about: <span data-chip-label></span>
   </p>
 
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
     <div>
       <label class="block text-xs uppercase text-primary font-semibold mb-2 tracking-wider" for={`${pid}-name`}>Your Name *</label>
-      <input id={`${pid}-name`} name="name" type="text" required autocomplete="name" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" placeholder="Your name" />
+      <input id={`${pid}-name`} name="name" type="text" required autocomplete="name" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-[border-color,box-shadow] duration-200" placeholder="Your name" />
     </div>
     <div>
       <label class="block text-xs uppercase text-primary font-semibold mb-2 tracking-wider" for={`${pid}-email`}>Email Address *</label>
-      <input id={`${pid}-email`} name="email" type="email" required autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" placeholder="your@email.com" />
+      <input id={`${pid}-email`} name="email" type="email" required autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-[border-color,box-shadow] duration-200" placeholder="your@email.com" />
     </div>
   </div>
 
@@ -46,27 +46,28 @@ const whatsapp = `https://wa.me/${import.meta.env.PUBLIC_WHATSAPP_NUMBER || "919
 
   <div>
     <label class="block text-xs uppercase text-primary font-semibold mb-2 tracking-wider" for={`${pid}-message`}>Technical Specifications / Message <span class="text-outline font-normal normal-case">(optional)</span></label>
-    <textarea id={`${pid}-message`} name="message" rows="4" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" placeholder="Dimensions, load capacity, quantity — anything you know helps. Skip it if you don't."></textarea>
+    <textarea id={`${pid}-message`} name="message" rows="4" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-[border-color,box-shadow] duration-200" placeholder="Dimensions, load capacity, quantity — anything you know helps. Skip it if you don't."></textarea>
   </div>
 
-  <details class="border border-border-gray rounded-lg px-4 py-3">
+  <details class="enquiry-details border border-border-gray rounded-lg px-4 py-3">
     <summary class="cursor-pointer text-sm font-semibold text-primary">Add company details (optional)</summary>
+    <div class="details-answer"><div class="overflow-hidden">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
       <div>
         <label class="block text-xs uppercase text-primary font-semibold mb-2 tracking-wider" for={`${pid}-company`}>Company Name <span class="text-outline font-normal normal-case">(optional)</span></label>
-        <input id={`${pid}-company`} name="company" type="text" autocomplete="organization" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" placeholder="Your company" />
+        <input id={`${pid}-company`} name="company" type="text" autocomplete="organization" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-[border-color,box-shadow] duration-200" placeholder="Your company" />
       </div>
       <div>
         <label class="block text-xs uppercase text-primary font-semibold mb-2 tracking-wider" for={`${pid}-designation`}>Designation <span class="text-outline font-normal normal-case">(optional)</span></label>
-        <input id={`${pid}-designation`} name="designation" type="text" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" placeholder="Your role" />
+        <input id={`${pid}-designation`} name="designation" type="text" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-[border-color,box-shadow] duration-200" placeholder="Your role" />
       </div>
       <div>
         <label class="block text-xs uppercase text-primary font-semibold mb-2 tracking-wider" for={`${pid}-phone`}>Phone <span class="text-outline font-normal normal-case">(optional)</span></label>
-        <input id={`${pid}-phone`} name="phone" type="tel" autocomplete="tel" inputmode="tel" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" placeholder="Your phone" />
+        <input id={`${pid}-phone`} name="phone" type="tel" autocomplete="tel" inputmode="tel" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-[border-color,box-shadow] duration-200" placeholder="Your phone" />
       </div>
       <div>
         <label class="block text-xs uppercase text-primary font-semibold mb-2 tracking-wider" for={`${pid}-contact-time`}>Preferred Contact Time <span class="text-outline font-normal normal-case">(optional)</span></label>
-        <select id={`${pid}-contact-time`} name="contact-time" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all">
+        <select id={`${pid}-contact-time`} name="contact-time" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-[border-color,box-shadow] duration-200">
           <option value="anytime" selected>Anytime</option>
           <option value="morning">Morning (9:00 AM - 12:00 PM)</option>
           <option value="afternoon">Afternoon (12:00 PM - 3:00 PM)</option>
@@ -75,7 +76,7 @@ const whatsapp = `https://wa.me/${import.meta.env.PUBLIC_WHATSAPP_NUMBER || "919
       </div>
       <div>
         <label class="block text-xs uppercase text-primary font-semibold mb-2 tracking-wider" for={`${pid}-quantity`}>Estimated Quantity <span class="text-outline font-normal normal-case">(optional)</span></label>
-        <select id={`${pid}-quantity`} name="quantity" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all">
+        <select id={`${pid}-quantity`} name="quantity" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-[border-color,box-shadow] duration-200">
           <option value="">Select approximate quantity</option>
           <option value="trial">Trial (1-4 drums)</option>
           <option value="small">Small Batch (5-20 drums)</option>
@@ -85,7 +86,7 @@ const whatsapp = `https://wa.me/${import.meta.env.PUBLIC_WHATSAPP_NUMBER || "919
       </div>
       <div>
         <label class="block text-xs uppercase text-primary font-semibold mb-2 tracking-wider" for={`${pid}-hear-about`}>How did you hear about us? <span class="text-outline font-normal normal-case">(optional)</span></label>
-        <select id={`${pid}-hear-about`} name="hear-about" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all">
+        <select id={`${pid}-hear-about`} name="hear-about" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-[border-color,box-shadow] duration-200">
           <option value="">Select an option</option>
           <option value="google">Google Search</option>
           <option value="linkedin">LinkedIn</option>
@@ -96,11 +97,12 @@ const whatsapp = `https://wa.me/${import.meta.env.PUBLIC_WHATSAPP_NUMBER || "919
         </select>
       </div>
     </div>
+    </div></div>
   </details>
 
   <div>
     <label class="block text-xs uppercase text-primary font-semibold mb-2 tracking-wider" for={`${pid}-attachment-link`}>Drawing / Spec Sheet Link <span class="text-outline font-normal normal-case">(optional)</span></label>
-    <input id={`${pid}-attachment-link`} name="attachment-link" type="url" inputmode="url" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" placeholder="Paste a Google Drive / Dropbox link" />
+    <input id={`${pid}-attachment-link`} name="attachment-link" type="url" inputmode="url" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-[border-color,box-shadow] duration-200" placeholder="Paste a Google Drive / Dropbox link" />
     <p class="text-xs text-outline mt-1">Link to a drawing or spec sheet — or share the file on WhatsApp after you submit.</p>
   </div>
 
@@ -113,12 +115,18 @@ const whatsapp = `https://wa.me/${import.meta.env.PUBLIC_WHATSAPP_NUMBER || "919
     <p class="text-sm text-on-surface-variant mb-3">
       Prefer to talk? Call <a href="tel:01442881561" class="text-primary font-semibold hover:text-primary-container underline">0144-2881561</a> or <a href={whatsapp} target="_blank" rel="noopener noreferrer" class="text-primary font-semibold hover:text-primary-container underline">WhatsApp us</a>. We usually reply within 1 business day.
     </p>
-    <button type="submit" class="bg-success-green text-white font-semibold uppercase tracking-wider px-8 py-4 rounded hover:bg-primary hover:-translate-y-0.5 transition-all duration-200 w-full md:w-auto text-sm">
+    <button type="submit" class="bg-success-green text-white font-semibold uppercase tracking-wider px-8 py-4 rounded hover:bg-primary hover:-translate-y-0.5 transition-[background-color,transform,scale,filter,opacity] duration-200 w-full md:w-auto text-sm">
       Request a Quote
     </button>
-    <p id={statusId} role="status" aria-live="polite" class="text-sm text-center hidden mt-4"></p>
+    <p id={statusId} role="status" aria-live="polite" class="transition-[opacity,transform,filter] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] opacity-0 translate-y-1 blur-[2px] text-sm text-center hidden mt-4"></p>
   </div>
 </form>
+
+<style>
+  .details-answer { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 250ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .enquiry-details[open] .details-answer { grid-template-rows: 1fr; }
+  .details-answer > div { min-height: 0; }
+</style>
 
 <script>
   import { track } from "@vercel/analytics";
@@ -161,11 +169,18 @@ const whatsapp = `https://wa.me/${import.meta.env.PUBLIC_WHATSAPP_NUMBER || "919
         track(trackForm === "home" ? "quote_form_submitted" : "contact_form_submitted", {
           form: trackForm, result, products: productsOf(), ...extra,
         });
-      const showStatus = (text, ok) => {
+      const showStatusAnimated = (text, ok) => {
         if (!status) return;
         status.textContent = text;
-        status.className = `text-sm text-center mt-4 ${ok ? "text-primary" : "text-red-600"}`;
+        status.className = `text-sm text-center mt-4 transition-[opacity,transform,filter] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] opacity-0 translate-y-1 blur-[2px] ${ok ? "text-primary" : "text-red-600"}`;
+        status.classList.remove("hidden");
+        void status.offsetHeight;
+        requestAnimationFrame(() => {
+          status.classList.remove("opacity-0", "translate-y-1", "blur-[2px]");
+          status.classList.add("opacity-100", "translate-y-0", "blur-0");
+        });
       };
+      const showStatus = showStatusAnimated;
       const failField = (field, message) => {
         trackResult("validation_error", { field });
         field.setAttribute("aria-invalid", "true");
@@ -220,7 +235,7 @@ const whatsapp = `https://wa.me/${import.meta.env.PUBLIC_WHATSAPP_NUMBER || "919
         }
 
         const originalText = btn?.textContent;
-        if (btn) { btn.disabled = true; btn.textContent = "Sending..."; }
+        if (btn) { btn.disabled = true; btn.textContent = "Sending..."; btn.classList.add("blur-[2px]", "opacity-70"); }
         if (status) status.classList.add("hidden");
         lastSubmit = now;
         const startedAt = performance.now();
@@ -246,7 +261,7 @@ const whatsapp = `https://wa.me/${import.meta.env.PUBLIC_WHATSAPP_NUMBER || "919
           trackResult("network_error", { durationMs: Math.round(performance.now() - startedAt) });
           showStatus("Something went wrong. Please email us directly at info@sospackaging.com", false);
         } finally {
-          if (btn) { btn.disabled = false; btn.textContent = originalText; }
+          if (btn) { btn.disabled = false; btn.textContent = originalText; btn.classList.remove("blur-[2px]", "opacity-70"); }
         }
       });
 
@@ -258,8 +273,9 @@ const whatsapp = `https://wa.me/${import.meta.env.PUBLIC_WHATSAPP_NUMBER || "919
           const label = chip?.querySelector("[data-chip-label]");
           if (label) label.textContent = PRODUCT_LABELS[product] || product;
           chip?.classList.remove("hidden");
+          requestAnimationFrame(() => chip?.classList.remove("opacity-0", "translate-y-1"));
         }
-        if (trackForm === "contact") form.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (trackForm === "contact") form.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
       }
     });
   }
