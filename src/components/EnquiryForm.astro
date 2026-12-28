@@ -232,6 +232,12 @@ const whatsapp = `https://wa.me/${import.meta.env.PUBLIC_WHATSAPP_NUMBER || "919
             body: JSON.stringify(payload),
           });
           if (!res.ok) throw new Error("Failed");
+          let succeeded = true;
+          try {
+            const data = await res.clone().json();
+            succeeded = data?.success !== false;
+          } catch {}
+          if (!succeeded) throw new Error("Failed");
           trackResult("success", { durationMs: Math.round(performance.now() - startedAt) });
           showStatus("Thanks for submitting! We'll get back to you shortly.", true);
           form.reset();
