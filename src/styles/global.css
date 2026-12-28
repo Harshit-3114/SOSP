@@ -12,7 +12,7 @@
   font-family: "Material Symbols Outlined";
   font-style: normal;
   font-weight: 100 700;
-  font-display: block;
+  font-display: swap;
   src: url("/fonts/MaterialSymbolsOutlined.ttf") format("truetype");
 }
 
@@ -54,7 +54,7 @@
   --color-tertiary-container: #c94662;
   --color-on-tertiary-container: #fffbff;
 
-  --color-success-green: #00A54F;
+  --color-success-green: #007d38;
   --color-industrial-black: #1A1A1A;
   --color-deep-gray: #4A4A4A;
 
@@ -73,7 +73,7 @@
   --color-surface-variant: #e1e3e4;
   --color-surface-gray: #f5f5f5;
 
-  --color-outline: #6d7b6d;
+  --color-outline: #5f6f60;
   --color-outline-variant: #bccaba;
   --color-border-gray: #e1e1e1;
   --color-neutral-dark: #1a1a1a;
@@ -101,7 +101,34 @@ body {
   -webkit-text-size-adjust: 100%;
   color: var(--color-on-surface);
   background-color: var(--color-background);
-  text-transform: capitalize;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--color-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ticker-track {
+    animation: none !important;
+  }
+  .hero-slide {
+    transition: none !important;
+  }
 }
 .material-symbols-outlined,
 pre,

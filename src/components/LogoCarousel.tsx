@@ -26,6 +26,8 @@ export function LogoCarousel() {
   const controlsRef = useRef<ReturnType<typeof animate> | null>(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const startAnimation = () => {
       if (containerRef.current) {
         const track = containerRef.current.firstChild as HTMLElement;
@@ -76,6 +78,8 @@ export function LogoCarousel() {
       ref={containerRef}
       className="relative overflow-hidden py-8"
       tabIndex={0}
+      role="region"
+      aria-label="Our clients (pauses on hover or focus)"
     >
       <div className="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-surface-container-lowest to-transparent z-10 pointer-events-none" />
       <div className="absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-surface-container-lowest to-transparent z-10 pointer-events-none" />
@@ -86,9 +90,10 @@ export function LogoCarousel() {
         {[...clients, ...clients].map((client, i) => (
           <div
             key={i}
+            aria-hidden={i >= clients.length || undefined}
             className="inline-flex items-center gap-3 h-16 px-6 rounded-xl bg-surface-container-low border border-border-gray/50 text-on-surface-variant font-semibold text-sm shrink-0"
           >
-            <img src={client.img} alt={client.name} className="h-8 w-auto object-contain" />
+            <img src={client.img} alt={i >= clients.length ? "" : client.name} loading="lazy" className="h-8 w-auto object-contain" />
             <span>{client.name}</span>
           </div>
         ))}

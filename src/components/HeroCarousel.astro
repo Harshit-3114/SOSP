@@ -10,15 +10,26 @@ const images = [
 ];
 ---
 
-<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 z-0" id="hero-carousel">
   {images.map((img, i) => (
     <img
       src={img.src}
       alt={img.alt}
+      loading={i === 0 ? "eager" : "lazy"}
+      fetchpriority={i === 0 ? "high" : undefined}
       class="hero-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000"
       style={`opacity: ${i === 0 ? 1 : 0}`}
     />
   ))}
+  <button
+    id="hero-toggle"
+    type="button"
+    aria-pressed="false"
+    aria-label="Pause slideshow"
+    class="absolute bottom-4 right-4 z-10 w-11 h-11 rounded-full bg-black/40 text-white flex items-center justify-center hover:bg-black/60"
+  >
+    <span class="material-symbols-outlined" aria-hidden="true">pause</span>
+  </button>
 </div>
 
 <script>
@@ -26,6 +37,9 @@ const images = [
   var current = 0;
   var total = slides.length;
   var interval;
+  var manualPaused = false;
+  var hoverPaused = false;
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function showSlide(index) {
     for (var i = 0; i < slides.length; i++) {
@@ -40,10 +54,26 @@ const images = [
 
   function startHero() {
     if (interval) clearInterval(interval);
-    if (slides.length > 1) {
+    if (slides.length > 1 && !reducedMotion && !manualPaused && !hoverPaused) {
       interval = setInterval(nextSlide, 4000);
     }
   }
+
+  var toggle = document.getElementById("hero-toggle");
+  toggle?.addEventListener("click", () => {
+    manualPaused = !manualPaused;
+    toggle.setAttribute("aria-pressed", String(manualPaused));
+    toggle.setAttribute("aria-label", manualPaused ? "Play slideshow" : "Pause slideshow");
+    var icon = toggle.querySelector(".material-symbols-outlined");
+    if (icon) icon.textContent = manualPaused ? "play_arrow" : "pause";
+    startHero();
+  });
+
+  var carousel = document.getElementById("hero-carousel");
+  carousel?.addEventListener("mouseenter", () => { hoverPaused = true; startHero(); });
+  carousel?.addEventListener("mouseleave", () => { hoverPaused = false; startHero(); });
+  carousel?.addEventListener("focusin", () => { hoverPaused = true; startHero(); });
+  carousel?.addEventListener("focusout", () => { hoverPaused = false; startHero(); });
 
   if (slides.length > 0) {
     showSlide(0);

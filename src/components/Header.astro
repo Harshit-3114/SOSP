@@ -18,15 +18,18 @@ const isActive = (href: string) => {
 ---
 
 <header class="fixed top-0 w-full z-50">
-  <div class="bg-primary text-white text-xs font-semibold uppercase tracking-wider overflow-hidden h-9 flex items-center">
+  <div class="bg-primary text-white text-xs font-semibold uppercase tracking-wider overflow-hidden h-9 flex items-center relative">
     <div class="ticker-track flex whitespace-nowrap">
       <span class="mx-8">OUR MOTTO IS SAVE WOOD, GO GREEN BY USING OUR ECO-FRIENDLY STEEL CABLE DRUMS</span>
-      <span class="mx-8">STEEL CABLE DRUMS ARE REUSABLE UPTO 3 TIMES</span>
+      <span class="mx-8">STEEL CABLE DRUMS ARE REUSABLE UP TO 3 TIMES</span>
       <span class="mx-8">STEEL CABLE DRUMS RETAIN 30-35% OF THEIR COST WHEN SOLD AS SCRAP</span>
-      <span class="mx-8">OUR MOTTO IS SAVE WOOD, GO GREEN BY USING OUR ECO-FRIENDLY STEEL CABLE DRUMS</span>
-      <span class="mx-8">STEEL CABLE DRUMS ARE REUSABLE UPTO 3 TIMES</span>
-      <span class="mx-8">STEEL CABLE DRUMS RETAIN 30-35% OF THEIR COST WHEN SOLD AS SCRAP</span>
+      <span class="mx-8" aria-hidden="true">OUR MOTTO IS SAVE WOOD, GO GREEN BY USING OUR ECO-FRIENDLY STEEL CABLE DRUMS</span>
+      <span class="mx-8" aria-hidden="true">STEEL CABLE DRUMS ARE REUSABLE UP TO 3 TIMES</span>
+      <span class="mx-8" aria-hidden="true">STEEL CABLE DRUMS RETAIN 30-35% OF THEIR COST WHEN SOLD AS SCRAP</span>
     </div>
+    <button id="ticker-toggle" type="button" aria-pressed="false" aria-label="Pause ticker" class="absolute right-2 top-1/2 -translate-y-1/2 z-10 bg-primary text-white w-8 h-8 flex items-center justify-center rounded-full hover:bg-primary-container">
+      <span class="material-symbols-outlined text-base" aria-hidden="true">pause</span>
+    </button>
   </div>
   <div class="h-20 bg-surface-container-lowest border-b border-border-gray shadow-sm">
     <div class="max-w-[1280px] mx-auto px-4 md:px-8 h-full flex items-center justify-between">
@@ -63,7 +66,7 @@ const isActive = (href: string) => {
     <a
       href="/brochure.pdf"
       data-brochure="header_desktop"
-      class="hidden md:inline-flex bg-success-green text-white text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary transition-all duration-200 items-center gap-1.5"
+      class="hidden md:inline-flex border border-primary text-primary text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary/5 transition-all duration-200 items-center gap-1.5"
       download
     >
       <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
@@ -77,7 +80,7 @@ const isActive = (href: string) => {
     </a>
 
     <button id="mobile-menu-btn" class="md:hidden text-primary min-w-[48px] min-h-[48px] flex items-center justify-center" aria-label="Toggle menu" aria-expanded="false">
-      <span class="material-symbols-outlined text-3xl">menu</span>
+      <span class="material-symbols-outlined text-3xl" aria-hidden="true">menu</span>
     </button>
   </div>
 
@@ -95,7 +98,7 @@ const isActive = (href: string) => {
           {link.label}
         </a>
       ))}
-      <a href="/brochure.pdf" data-brochure="header_mobile" class="block mt-4 bg-success-green text-white text-center font-semibold px-6 py-4 rounded-lg uppercase tracking-wider flex items-center justify-center gap-2" download>
+      <a href="/brochure.pdf" data-brochure="header_mobile" class="block mt-4 border border-primary text-primary text-center font-semibold px-6 py-4 rounded-lg uppercase tracking-wider flex items-center justify-center gap-2" download>
         <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
         Brochure
       </a>
@@ -113,6 +116,9 @@ const isActive = (href: string) => {
   #header-logo-cabreel { display: none; }
   .ticker-track {
     animation: ticker-scroll 30s linear infinite;
+  }
+  .ticker-track.paused {
+    animation-play-state: paused;
   }
   @keyframes ticker-scroll {
     0% { transform: translateX(0); }
@@ -139,6 +145,16 @@ const isActive = (href: string) => {
     } else if (href.includes("wa.me")) {
       track("whatsapp_clicked", { page: location.pathname });
     }
+  });
+
+  const tickerToggle = document.getElementById("ticker-toggle");
+  tickerToggle?.addEventListener("click", () => {
+    const track = document.querySelector(".ticker-track");
+    const paused = track?.classList.toggle("paused") ?? false;
+    tickerToggle.setAttribute("aria-pressed", String(paused));
+    tickerToggle.setAttribute("aria-label", paused ? "Play ticker" : "Pause ticker");
+    const icon = tickerToggle.querySelector(".material-symbols-outlined");
+    if (icon) icon.textContent = paused ? "play_arrow" : "pause";
   });
 
   const btn = document.getElementById("mobile-menu-btn");
@@ -177,6 +193,12 @@ const isActive = (href: string) => {
     overlay.addEventListener("click", closeMenu);
     menu.querySelectorAll("a").forEach((link) => {
       link.addEventListener("click", closeMenu);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && btn.getAttribute("aria-expanded") === "true") {
+        closeMenu();
+        btn.focus();
+      }
     });
   }
 </script>

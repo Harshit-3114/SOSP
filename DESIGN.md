@@ -14,19 +14,23 @@
 
 | Token | Hex | Usage |
 |-------|-----|-------|
-| `--color-primary` | `#1a5632` | Deep green — main brand color, headers, buttons, links |
-| `--color-primary-light` | `#2d7a4a` | Lighter green — hover states, gradients |
-| `--color-accent` | `#e8b830` | Gold/amber — CTA buttons, highlights, accent elements |
-| `--color-accent-dark` | `#d4a520` | Darker gold — accent hover states |
-| `--color-dark` | `#1a1a1a` | Near-black — body text, footer background |
-| `--color-gray-light` | `#f5f5f5` | Light gray — section backgrounds, cards |
-| `--color-gray-border` | `#e0e0e0` | Border gray — input borders, dividers |
+| `--color-primary` | `#006b31` | Deep green — main brand color, headers, links (6.67:1 on white) |
+| `--color-primary-container` | `#00873f` | Lighter green — icon chips, accents (4.63:1 on white) |
+| `--color-success-green` | `#007d38` | CTA green — darkened from `#00A54F` so white button text passes WCAG AA (5.26:1) |
+| `--color-outline` | `#5f6f60` | Muted green-gray — labels/borders (≥4.85:1 on light surfaces) |
+| `--color-industrial-black` | `#1a1a1a` | Near-black — footer background |
+| `--color-surface-gray` | `#f5f5f5` | Light gray — section backgrounds |
+| `--color-border-gray` | `#e1e1e1` | Border gray — input borders, dividers |
 
-**Rationale**: Green represents eco-friendliness (the core value proposition — replacing wood with steel). Gold adds a premium/trustworthy accent. The palette is industrial but approachable.
+Gold (`#E8B830`) appears only on the brand-kit board (`brandkit/`), not in shipped site tokens. Tokens are defined in `src/styles/global.css` (`@theme`) — keep this table in sync with that file.
+
+**Rationale**: Green represents eco-friendliness (the core value proposition — replacing wood with steel). The palette is industrial but approachable.
 
 ### Typography
 
-- **Font**: Inter (system-ui sans-serif fallback)
+- **Display/headings**: Hanken Grotesk (self-hosted, 600–800) — the brand voice
+- **Body**: Inter (self-hosted, system-ui fallback) — intentional pairing: Hanken for voice, Inter for text
+- **Labels**: JetBrains Mono (self-hosted)
 - **Headings**: Extra Bold (800) / Bold (700)
 - **Body**: Regular (400), Medium (500)
 - **Scale**:

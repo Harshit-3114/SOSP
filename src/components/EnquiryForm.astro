@@ -1,0 +1,263 @@
+---
+const { formId, statusId, trackForm } = Astro.props;
+const pid = formId;
+const unitTypes = [
+  { value: "corrugated-steel-cable-drum", label: "Corrugated Steel Cable Drum" },
+  { value: "process-drum", label: "Process Drum" },
+  { value: "ms-tie-rod", label: "M.S Tie Rod" },
+  { value: "hybrid-drum", label: "Hybrid Drum" },
+  { value: "export-drum", label: "Export Drum" },
+  { value: "refurbished-drum", label: "Refurbished Drum" },
+];
+const whatsapp = `https://wa.me/${import.meta.env.PUBLIC_WHATSAPP_NUMBER || "919662144062"}?text=${encodeURIComponent("Hi Shree Om Sai Packaging, I have an inquiry about steel cable drums.")}`;
+---
+
+<form id={formId} data-enquiry-form data-track-form={trackForm} class="space-y-6">
+  <div class="hidden" aria-hidden="true">
+    <label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  <p id={`${formId}-chip`} class="hidden bg-primary/5 border border-primary/20 text-primary text-sm font-semibold rounded-lg px-4 py-3">
+    Enquiring about: <span data-chip-label></span>
+  </p>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div>
+      <label class="block text-xs uppercase text-primary font-semibold mb-2 tracking-wider" for={`${pid}-name`}>Your Name *</label>
+      <input id={`${pid}-name`} name="name" type="text" required autocomplete="name" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" placeholder="Your name" />
+    </div>
+    <div>
+      <label class="block text-xs uppercase text-primary font-semibold mb-2 tracking-wider" for={`${pid}-email`}>Email Address *</label>
+      <input id={`${pid}-email`} name="email" type="email" required autocomplete="email" inputmode="email" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" placeholder="your@email.com" />
+    </div>
+  </div>
+
+  <fieldset>
+    <legend class="block text-xs uppercase text-primary font-semibold mb-3 tracking-wider">Preferred Unit Type</legend>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      {unitTypes.map((u) => (
+        <label class="flex items-center gap-3 p-3 rounded-lg border border-border-gray bg-surface-bright hover:bg-surface-container-low transition-colors cursor-pointer has-[:checked]:border-primary-container has-[:checked]:bg-primary-container/5">
+          <input type="checkbox" name="unit-type" value={u.value} class="accent-primary-container w-5 h-5 shrink-0" />
+          <span class="text-sm font-medium text-primary">{u.label}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+
+  <div>
+    <label class="block text-xs uppercase text-primary font-semibold mb-2 tracking-wider" for={`${pid}-message`}>Technical Specifications / Message <span class="text-outline font-normal normal-case">(optional)</span></label>
+    <textarea id={`${pid}-message`} name="message" rows="4" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" placeholder="Dimensions, load capacity, quantity — anything you know helps. Skip it if you don't."></textarea>
+  </div>
+
+  <details class="border border-border-gray rounded-lg px-4 py-3">
+    <summary class="cursor-pointer text-sm font-semibold text-primary">Add company details (optional)</summary>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+      <div>
+        <label class="block text-xs uppercase text-primary font-semibold mb-2 tracking-wider" for={`${pid}-company`}>Company Name <span class="text-outline font-normal normal-case">(optional)</span></label>
+        <input id={`${pid}-company`} name="company" type="text" autocomplete="organization" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" placeholder="Your company" />
+      </div>
+      <div>
+        <label class="block text-xs uppercase text-primary font-semibold mb-2 tracking-wider" for={`${pid}-designation`}>Designation <span class="text-outline font-normal normal-case">(optional)</span></label>
+        <input id={`${pid}-designation`} name="designation" type="text" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" placeholder="Your role" />
+      </div>
+      <div>
+        <label class="block text-xs uppercase text-primary font-semibold mb-2 tracking-wider" for={`${pid}-phone`}>Phone <span class="text-outline font-normal normal-case">(optional)</span></label>
+        <input id={`${pid}-phone`} name="phone" type="tel" autocomplete="tel" inputmode="tel" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" placeholder="Your phone" />
+      </div>
+      <div>
+        <label class="block text-xs uppercase text-primary font-semibold mb-2 tracking-wider" for={`${pid}-contact-time`}>Preferred Contact Time <span class="text-outline font-normal normal-case">(optional)</span></label>
+        <select id={`${pid}-contact-time`} name="contact-time" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all">
+          <option value="anytime" selected>Anytime</option>
+          <option value="morning">Morning (9:00 AM - 12:00 PM)</option>
+          <option value="afternoon">Afternoon (12:00 PM - 3:00 PM)</option>
+          <option value="evening">Evening (3:00 PM - 6:00 PM)</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs uppercase text-primary font-semibold mb-2 tracking-wider" for={`${pid}-quantity`}>Estimated Quantity <span class="text-outline font-normal normal-case">(optional)</span></label>
+        <select id={`${pid}-quantity`} name="quantity" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all">
+          <option value="">Select approximate quantity</option>
+          <option value="trial">Trial (1-4 drums)</option>
+          <option value="small">Small Batch (5-20 drums)</option>
+          <option value="medium">Medium Order (21-100 drums)</option>
+          <option value="large">Large Order (100+ drums)</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs uppercase text-primary font-semibold mb-2 tracking-wider" for={`${pid}-hear-about`}>How did you hear about us? <span class="text-outline font-normal normal-case">(optional)</span></label>
+        <select id={`${pid}-hear-about`} name="hear-about" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all">
+          <option value="">Select an option</option>
+          <option value="google">Google Search</option>
+          <option value="linkedin">LinkedIn</option>
+          <option value="trade-show">Trade Show / Exhibition</option>
+          <option value="referral">Referral</option>
+          <option value="social-media">Social Media</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+    </div>
+  </details>
+
+  <div>
+    <label class="block text-xs uppercase text-primary font-semibold mb-2 tracking-wider" for={`${pid}-attachment-link`}>Drawing / Spec Sheet Link <span class="text-outline font-normal normal-case">(optional)</span></label>
+    <input id={`${pid}-attachment-link`} name="attachment-link" type="url" inputmode="url" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" placeholder="Paste a Google Drive / Dropbox link" />
+    <p class="text-xs text-outline mt-1">Link to a drawing or spec sheet — or share the file on WhatsApp after you submit.</p>
+  </div>
+
+  <label class="flex items-start gap-3 cursor-pointer">
+    <input type="checkbox" name="consent" required class="accent-primary-container w-5 h-5 mt-0.5 shrink-0" />
+    <span class="text-xs sm:text-sm text-on-surface-variant leading-relaxed">I consent to Shree Om Sai Packaging contacting me about my inquiry and confirm I have read the <a href="/privacy" class="text-primary hover:text-primary-container underline">Privacy Policy</a>. *</span>
+  </label>
+
+  <div>
+    <p class="text-sm text-on-surface-variant mb-3">
+      Prefer to talk? Call <a href="tel:01442881561" class="text-primary font-semibold hover:text-primary-container underline">0144-2881561</a> or <a href={whatsapp} target="_blank" rel="noopener noreferrer" class="text-primary font-semibold hover:text-primary-container underline">WhatsApp us</a>. We usually reply within 1 business day.
+    </p>
+    <button type="submit" class="bg-success-green text-white font-semibold uppercase tracking-wider px-8 py-4 rounded hover:bg-primary hover:-translate-y-0.5 transition-all duration-200 w-full md:w-auto text-sm">
+      Request a Quote
+    </button>
+    <p id={statusId} role="status" aria-live="polite" class="text-sm text-center hidden mt-4"></p>
+  </div>
+</form>
+
+<script>
+  import { track } from "@vercel/analytics";
+
+  const PRODUCT_LABELS = {
+    "corrugated-steel-cable-drum": "Corrugated Steel Cable Drum",
+    "process-drum": "Process Drum",
+    "ms-tie-rod": "M.S Tie Rod",
+    "hybrid-drum": "Hybrid Drum",
+    "export-drum": "Export Drum",
+    "refurbished-drum": "Refurbished Drum",
+  };
+  const GAS_URL = (() => {
+    const id = import.meta.env.PUBLIC_GAS_SCRIPT_ID;
+    return id ? `https://script.google.com/macros/s/${id}/exec` : null;
+  })();
+  const MIN_SUBMIT_INTERVAL = 5000;
+
+  function sanitize(str) {
+    if (typeof str !== "string") return "";
+    return str.replace(/<[^>]*>/g, "").trim();
+  }
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  function initEnquiryForms() {
+    document.querySelectorAll("form[data-enquiry-form]").forEach((form) => {
+      if (form.dataset.bound) return;
+      form.dataset.bound = "1";
+      const trackForm = form.dataset.trackForm || "home";
+      const status = document.getElementById(form.id === "quote-form" ? "quote-form-status" : "form-status");
+      const btn = form.querySelector('button[type="submit"]');
+      const chip = document.getElementById(`${form.id}-chip`);
+      let lastSubmit = 0;
+
+      const productsOf = () =>
+        [...form.querySelectorAll('input[name="unit-type"]:checked')].map((i) => i.value).join(",") || "none";
+      const trackResult = (result, extra = {}) =>
+        track(trackForm === "home" ? "quote_form_submitted" : "contact_form_submitted", {
+          form: trackForm, result, products: productsOf(), ...extra,
+        });
+      const showStatus = (text, ok) => {
+        if (!status) return;
+        status.textContent = text;
+        status.className = `text-sm text-center mt-4 ${ok ? "text-primary" : "text-red-600"}`;
+      };
+      const failField = (field, message) => {
+        trackResult("validation_error", { field });
+        field.setAttribute("aria-invalid", "true");
+        showStatus(message, false);
+        field.focus();
+      };
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const now = Date.now();
+        if (now - lastSubmit < MIN_SUBMIT_INTERVAL) {
+          showStatus("Please wait a few seconds before submitting again.", false);
+          return;
+        }
+
+        if (form.querySelector('input[name="website"]')?.value) {
+          trackResult("bot_trap");
+          showStatus("Thanks for submitting! We'll get back to you shortly.", true);
+          return;
+        }
+
+        if (!GAS_URL) {
+          trackResult("not_configured");
+          showStatus("Form is not yet configured. Please email us directly at info@sospackaging.com", false);
+          return;
+        }
+
+        const raw = new FormData(form);
+        const email = sanitize(raw.get("email") || "");
+        const nameField = form.querySelector('[name="name"]');
+        const emailField = form.querySelector('[name="email"]');
+        [nameField, emailField].forEach((f) => f?.removeAttribute("aria-invalid"));
+
+        if (!sanitize(raw.get("name") || "")) {
+          failField(nameField, "Please enter your name.");
+          return;
+        }
+        if (!isValidEmail(email)) {
+          failField(emailField, "Please enter a valid email address.");
+          return;
+        }
+
+        const payload = {};
+        for (const [key, val] of raw.entries()) {
+          if (key === "consent" || key === "website" || typeof val !== "string") continue;
+          const clean = sanitize(val);
+          if (key in payload) {
+            payload[key] = Array.isArray(payload[key]) ? [...payload[key], clean] : [payload[key], clean];
+          } else {
+            payload[key] = clean;
+          }
+        }
+
+        const originalText = btn?.textContent;
+        if (btn) { btn.disabled = true; btn.textContent = "Sending..."; }
+        if (status) status.classList.add("hidden");
+        lastSubmit = now;
+        const startedAt = performance.now();
+
+        try {
+          const res = await fetch(GAS_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload),
+          });
+          if (!res.ok) throw new Error("Failed");
+          trackResult("success", { durationMs: Math.round(performance.now() - startedAt) });
+          showStatus("Thanks for submitting! We'll get back to you shortly.", true);
+          form.reset();
+          chip?.classList.add("hidden");
+        } catch {
+          trackResult("network_error", { durationMs: Math.round(performance.now() - startedAt) });
+          showStatus("Something went wrong. Please email us directly at info@sospackaging.com", false);
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = originalText; }
+        }
+      });
+
+      const product = new URLSearchParams(window.location.search).get("product");
+      if (product) {
+        const checkbox = form.querySelector(`input[name="unit-type"][value="${product}"]`);
+        if (checkbox) {
+          checkbox.checked = true;
+          const label = chip?.querySelector("[data-chip-label]");
+          if (label) label.textContent = PRODUCT_LABELS[product] || product;
+          chip?.classList.remove("hidden");
+        }
+        if (trackForm === "contact") form.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+  }
+
+  initEnquiryForms();
+  document.addEventListener("astro:page-load", initEnquiryForms);
+</script>
