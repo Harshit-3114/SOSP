@@ -241,18 +241,23 @@ const initiatives = [
 </style>
 
 <script>
+  import { ICON_PATHS, ICON_UPM } from "../components/icon-paths";
+
+  const svgIcon = (name, cls) =>
+    `<svg viewBox="0 0 ${ICON_UPM} ${ICON_UPM}" fill="currentColor" aria-hidden="true" class="${cls}" style="width:1em;height:1em"><path transform="translate(0 ${ICON_UPM}) scale(1 -1)" d="${ICON_PATHS[name] || ""}"></path></svg>`;
+
   document.addEventListener("astro:page-load", () => {
     const overlay = document.createElement("div");
     overlay.className = "fixed inset-0 z-[200] bg-black/90 flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300";
     overlay.innerHTML = `
       <button class="absolute top-4 right-4 w-12 h-12 flex items-center justify-center text-white/80 hover:text-white z-10" id="lb-close" aria-label="Close lightbox">
-        <Icon name="close" class="text-3xl" />
+        ${svgIcon("close", "text-3xl")}
       </button>
       <button class="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 flex items-center justify-center text-white/80 hover:text-white z-10" id="lb-prev" aria-label="Previous image">
-        <Icon name="chevron_left" class="text-4xl" />
+        ${svgIcon("chevron_left", "text-4xl")}
       </button>
       <button class="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 flex items-center justify-center text-white/80 hover:text-white z-10" id="lb-next" aria-label="Next image">
-        <Icon name="chevron_right" class="text-4xl" />
+        ${svgIcon("chevron_right", "text-4xl")}
       </button>
       <div class="flex items-center justify-center w-full h-full p-4 md:p-12">
         <img id="lb-img" class="max-w-full max-h-full object-contain select-none" alt=""  loading="lazy" />
