@@ -45,34 +45,34 @@ import EnquiryForm from "../components/EnquiryForm.astro";
 
   <!-- Features -->
   <div class="relative z-30 -mt-10 mx-4 md:mx-8 max-w-[1280px] md:mx-auto">
-    <div class="glass-light rounded-3xl">
+    <div class="card-green rounded-[2rem]">
           <h2 class="sr-only">Why choose SOSP</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border-gray">
+      <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/20">
         <ScrollReveal client:visible variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0 } }} transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1], delay: 0 }}>
         <div class="feature-cell p-8 flex flex-col items-start gap-4">
-          <div class="icon-orb w-14 h-14 rounded-full flex items-center justify-center text-white">
+          <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center text-primary shadow-lg">
             <Icon name="design_services" class="text-3xl" />
           </div>
-          <h3 class="text-xl font-bold text-primary">Custom Requests</h3>
-          <p class="text-base text-on-surface-variant leading-relaxed">Tailored steel drum dimensions and specifications designed precisely to your engineering constraints.</p>
+          <h3 class="text-xl font-bold text-white">Custom Requests</h3>
+          <p class="text-base text-white/85 leading-relaxed">Tailored steel drum dimensions and specifications designed precisely to your engineering constraints.</p>
         </div>
         </ScrollReveal>
         <ScrollReveal client:visible variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0 } }} transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1], delay: 0.06 }}>
         <div class="feature-cell p-8 flex flex-col items-start gap-4">
-          <div class="icon-orb w-14 h-14 rounded-full flex items-center justify-center text-white">
+          <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center text-primary shadow-lg">
             <Icon name="verified" class="text-3xl" />
           </div>
-          <h3 class="text-xl font-bold text-primary">ISO Certified</h3>
-          <p class="text-base text-on-surface-variant leading-relaxed">ISO 9001:2015, ISO 14001:2015 & ISO 45001:2018 certified — quality, environment, and safety management.</p>
+          <h3 class="text-xl font-bold text-white">ISO Certified</h3>
+          <p class="text-base text-white/85 leading-relaxed">ISO 9001:2015, ISO 14001:2015 & ISO 45001:2018 certified — quality, environment, and safety management.</p>
         </div>
         </ScrollReveal>
         <ScrollReveal client:visible variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0 } }} transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1], delay: 0.12 }}>
         <div class="feature-cell p-8 flex flex-col items-start gap-4">
-          <div class="icon-orb w-14 h-14 rounded-full flex items-center justify-center text-white">
+          <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center text-primary shadow-lg">
             <Icon name="factory" class="text-3xl" />
           </div>
-          <h3 class="text-xl font-bold text-primary">High Capacity</h3>
-          <p class="text-base text-on-surface-variant leading-relaxed">Robust production lines capable of fulfilling large-scale industrial orders with rapid turnaround times — 450–500 MT/month, 45–50 drums/day.</p>
+          <h3 class="text-xl font-bold text-white">High Capacity</h3>
+          <p class="text-base text-white/85 leading-relaxed">Robust production lines capable of fulfilling large-scale industrial orders with rapid turnaround times — 450–500 MT/month, 45–50 drums/day.</p>
         </div>
         </ScrollReveal>
       </div>
@@ -80,7 +80,7 @@ import EnquiryForm from "../components/EnquiryForm.astro";
   </div>
 
   <!-- Products -->
-  <section class="section-glow bg-[#e9f1eb] py-20 md:py-28 px-4 md:px-8" id="products">
+  <section class="section-glow bg-white py-20 md:py-28 px-4 md:px-8" id="products">
     <div class="max-w-[1280px] mx-auto">
     <div class="text-center mb-10 md:mb-16">
       <span class="inline-block rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-primary font-semibold mb-4">Our Capabilities</span>
@@ -169,7 +169,7 @@ import EnquiryForm from "../components/EnquiryForm.astro";
   </section>
 
   <!-- About -->
-  <section class="py-20 md:py-28 px-4 md:px-8 bg-white" id="profile">
+  <section class="py-20 md:py-28 px-4 md:px-8 band-green" id="profile">
     <div class="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
       <div class="relative">
         <div class="bg-surface-container-high rounded-xl -rotate-2 absolute inset-4"></div>
@@ -183,27 +183,27 @@ import EnquiryForm from "../components/EnquiryForm.astro";
         </div>
       </div>
       <div>
-        <h2 class="text-3xl md:text-4xl font-bold text-primary mb-6">Forging a Sustainable Future Since 2008</h2>
-        <div class="w-16 h-1 bg-success-green mb-8"></div>
-        <p class="text-lg text-on-surface-variant mb-6 leading-relaxed">
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Forging a Sustainable Future Since 2008</h2>
+        <div class="w-16 h-1 bg-primary-fixed mb-8"></div>
+        <p class="text-lg text-white/85 mb-6 leading-relaxed">
           Shree Om Sai Packaging was founded with a clear mission: to disrupt the traditional reliance on wood in industrial packaging. We recognized early on that durability shouldn't come at the cost of our forests.
         </p>
-        <p class="text-base text-on-surface-variant mb-8 leading-relaxed">
+        <p class="text-base text-white/85 mb-8 leading-relaxed">
           By engineering high-quality, reusable steel drums and spools, we provide B2B partners with packaging solutions that are stronger, safer, and inherently sustainable. Our "Save Wood, Go Green" philosophy drives every aspect of our manufacturing process.
         </p>
         <ul class="space-y-4">
           <li class="flex items-start gap-3">
             <Icon name="check_circle" class="text-primary-container" />
             <div>
-              <span class="font-semibold text-primary text-sm">Eco-Friendly Focus</span>
-              <p class="text-sm text-on-surface-variant">Replacing single-use wood with infinitely recyclable steel.</p>
+              <span class="font-semibold text-white text-sm">Eco-Friendly Focus</span>
+              <p class="text-sm text-white/85">Replacing single-use wood with infinitely recyclable steel.</p>
             </div>
           </li>
           <li class="flex items-start gap-3">
             <Icon name="check_circle" class="text-primary-container" />
             <div>
-              <span class="font-semibold text-primary text-sm">Engineering Excellence</span>
-              <p class="text-sm text-on-surface-variant">Precision manufacturing meeting strict global standards.</p>
+              <span class="font-semibold text-white text-sm">Engineering Excellence</span>
+              <p class="text-sm text-white/85">Precision manufacturing meeting strict global standards.</p>
             </div>
           </li>
         </ul>
@@ -212,47 +212,47 @@ import EnquiryForm from "../components/EnquiryForm.astro";
   </section>
 
   <!-- Certifications -->
-  <section class="band-green py-12 md:py-16 text-on-primary relative overflow-hidden">
+  <section class="bg-white py-12 md:py-16 text-on-surface relative">
     <div class="max-w-[1280px] mx-auto px-4 md:px-8">
       <div class="flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="md:w-auto shrink-0 text-center md:text-left">
-          <h3 class="text-2xl font-bold text-white mb-1">Certified Quality</h3>
-          <p class="text-xs text-on-primary/80">Verified by leading international standards.</p>
+          <h3 class="text-2xl font-bold text-primary mb-1">Certified Quality</h3>
+          <p class="text-xs text-on-surface-variant">Verified by leading international standards.</p>
         </div>
         <div class="flex flex-wrap md:flex-nowrap justify-center gap-3 items-center">
-          <div class="glass-tile flex items-center gap-1.5 px-3 py-2 rounded-xl">
+          <div class="card-pop flex items-center gap-1.5 px-3 py-2 rounded-xl">
             <Icon name="verified_user" class="text-xl sm:text-2xl shrink-0" />
             <div class="leading-tight">
               <div class="text-[10px] sm:text-xs uppercase tracking-wider font-semibold whitespace-nowrap">TUV Rheinland</div>
-              <div class="text-[10px] sm:text-xs text-on-primary/90 whitespace-nowrap">Certified</div>
+              <div class="text-[10px] sm:text-xs text-on-surface-variant whitespace-nowrap">Certified</div>
             </div>
           </div>
-          <div class="glass-tile flex items-center gap-1.5 px-3 py-2 rounded-xl">
+          <div class="card-pop flex items-center gap-1.5 px-3 py-2 rounded-xl">
             <Icon name="workspace_premium" class="text-xl sm:text-2xl shrink-0" />
             <div class="leading-tight">
               <div class="text-[10px] sm:text-xs uppercase tracking-wider font-semibold whitespace-nowrap">ISO 9001:2015</div>
-              <div class="text-[10px] sm:text-xs text-on-primary/90 whitespace-nowrap">Quality Management</div>
+              <div class="text-[10px] sm:text-xs text-on-surface-variant whitespace-nowrap">Quality Management</div>
             </div>
           </div>
-          <div class="glass-tile flex items-center gap-1.5 px-3 py-2 rounded-xl">
+          <div class="card-pop flex items-center gap-1.5 px-3 py-2 rounded-xl">
             <Icon name="eco" class="text-xl sm:text-2xl shrink-0" />
             <div class="leading-tight">
               <div class="text-[10px] sm:text-xs uppercase tracking-wider font-semibold whitespace-nowrap">ISO 14001:2015</div>
-              <div class="text-[10px] sm:text-xs text-on-primary/90 whitespace-nowrap">Environmental Management</div>
+              <div class="text-[10px] sm:text-xs text-on-surface-variant whitespace-nowrap">Environmental Management</div>
             </div>
           </div>
-          <div class="glass-tile flex items-center gap-1.5 px-3 py-2 rounded-xl">
+          <div class="card-pop flex items-center gap-1.5 px-3 py-2 rounded-xl">
             <Icon name="health_and_safety" class="text-xl sm:text-2xl shrink-0" />
             <div class="leading-tight">
               <div class="text-[10px] sm:text-xs uppercase tracking-wider font-semibold whitespace-nowrap">ISO 45001:2018</div>
-              <div class="text-[10px] sm:text-xs text-on-primary/90 whitespace-nowrap">Health & Safety</div>
+              <div class="text-[10px] sm:text-xs text-on-surface-variant whitespace-nowrap">Health & Safety</div>
             </div>
           </div>
-          <div class="glass-tile flex items-center gap-1.5 px-3 py-2 rounded-xl">
+          <div class="card-pop flex items-center gap-1.5 px-3 py-2 rounded-xl">
             <Icon name="stars" class="text-xl sm:text-2xl shrink-0 text-success-green" />
             <div class="leading-tight">
               <div class="text-[10px] sm:text-xs uppercase tracking-wider font-semibold whitespace-nowrap">ZED Gold</div>
-              <div class="text-[10px] sm:text-xs text-on-primary/90 whitespace-nowrap">Certified</div>
+              <div class="text-[10px] sm:text-xs text-on-surface-variant whitespace-nowrap">Certified</div>
             </div>
           </div>
         </div>
@@ -261,12 +261,12 @@ import EnquiryForm from "../components/EnquiryForm.astro";
   </section>
 
   <!-- Client Logos -->
-  <section class="section-glow bg-surface-container-low py-20 md:py-28 px-4 md:px-8">
+  <section class="section-glow band-green py-20 md:py-28 px-4 md:px-8">
     <div class="max-w-[1280px] mx-auto">
     <div class="text-center mb-8 md:mb-12">
-      <span class="inline-block rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-primary font-semibold mb-4">Our Clients</span>
-      <h2 class="text-3xl md:text-4xl font-bold text-primary">Our Esteemed Clients</h2>
-      <p class="text-lg text-on-surface-variant mt-4 max-w-2xl mx-auto leading-relaxed">
+      <span class="inline-block rounded-full border border-white/40 bg-white/10 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-white font-semibold mb-4">Our Clients</span>
+      <h2 class="text-3xl md:text-4xl font-bold text-white">Our Esteemed Clients</h2>
+      <p class="text-lg text-white/85 mt-4 max-w-2xl mx-auto leading-relaxed">
         Trusted by leading companies across the cable and electrical industry for reliable, eco-friendly steel packaging.
       </p>
     </div>
@@ -275,9 +275,9 @@ import EnquiryForm from "../components/EnquiryForm.astro";
   </section>
 
   <!-- Contact & Quote -->
-  <section class="band-green py-20 md:py-28 px-4 md:px-8" id="contact">
+  <section class="bg-white py-20 md:py-28 px-4 md:px-8" id="contact">
     <div class="max-w-[1280px] mx-auto">
-    <div class="bezel-light shadow-xl">
+    <div class="card-green shadow-xl">
       <div class="grid grid-cols-1 lg:grid-cols-5 rounded-[26px] overflow-hidden bg-surface-container-lowest">
         <div class="order-2 lg:order-1 lg:col-span-2 panel-gradient p-6 md:p-10 flex flex-col justify-between">
           <div>
@@ -327,37 +327,37 @@ import EnquiryForm from "../components/EnquiryForm.astro";
   </section>
 
   <!-- Member Organizations -->
-  <section class="py-20 md:py-28 px-4 md:px-8 bg-white">
+  <section class="py-20 md:py-28 px-4 md:px-8 band-green">
     <div class="max-w-[1280px] mx-auto text-center">
-      <span class="inline-block rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-primary font-semibold mb-4">Affiliations</span>
-      <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">We are members of the following esteemed organizations</h2>
-      <p class="text-lg text-on-surface-variant max-w-2xl mx-auto mb-16 leading-relaxed">
+      <span class="inline-block rounded-full border border-white/40 bg-white/10 px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-white font-semibold mb-4">Affiliations</span>
+      <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">We are members of the following esteemed organizations</h2>
+      <p class="text-lg text-white/85 max-w-2xl mx-auto mb-16 leading-relaxed">
         Our memberships reflect our commitment to industrial excellence, collaboration, and responsible manufacturing.
       </p>
       <div class="grid grid-cols-2 md:grid-cols-4 gap-8 items-center">
-          <div class="bezel card-lift p-4 sm:p-6 flex flex-col items-center justify-center h-36 sm:h-40">
-            <div class="w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center mb-3 overflow-hidden rounded-full">
+          <div class="bezel-light card-lift p-4 sm:p-6 flex flex-col items-center justify-center h-36 sm:h-40">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center mb-3 overflow-hidden rounded-full bg-white">
               <img src="/images/actual/cii-logo.png" alt="Confederation of Indian Industry" class="w-full h-full object-contain"  loading="lazy" width="600" height="600" />
             </div>
-            <span class="text-xs sm:text-sm font-semibold text-primary text-center leading-tight">Confederation of<br/>Indian Industry</span>
+            <span class="text-xs sm:text-sm font-semibold text-white text-center leading-tight">Confederation of<br/>Indian Industry</span>
           </div>
-          <div class="bezel card-lift p-4 sm:p-6 flex flex-col items-center justify-center h-36 sm:h-40">
-            <div class="w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center mb-3 overflow-hidden rounded-full">
+          <div class="bezel-light card-lift p-4 sm:p-6 flex flex-col items-center justify-center h-36 sm:h-40">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center mb-3 overflow-hidden rounded-full bg-white">
               <picture><source srcset="/images/actual/Matsya_Udhyog_sangh_alwar.webp" type="image/webp"><img src="/images/actual/Matsya_Udhyog_sangh_alwar.jpg" alt="Matsya Udhyog Sangh Alwar" class="w-full h-full object-contain"  loading="lazy" width="1600" height="1461" /></picture>
             </div>
-            <span class="text-xs sm:text-sm font-semibold text-primary text-center leading-tight">Matsya Udhyog<br/>Sangh Alwar</span>
+            <span class="text-xs sm:text-sm font-semibold text-white text-center leading-tight">Matsya Udhyog<br/>Sangh Alwar</span>
           </div>
-          <div class="bezel card-lift p-4 sm:p-6 flex flex-col items-center justify-center h-36 sm:h-40">
-            <div class="w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center mb-3 overflow-hidden rounded-full">
+          <div class="bezel-light card-lift p-4 sm:p-6 flex flex-col items-center justify-center h-36 sm:h-40">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center mb-3 overflow-hidden rounded-full bg-white">
               <picture><source srcset="/images/actual/Chamber_Of_Commerce_logo.webp" type="image/webp"><img src="/images/actual/Chamber_Of_Commerce_logo.jpg" alt="Alwar Chamber of Commerce & Industry" class="w-full h-full object-contain"  loading="lazy" width="500" height="500" /></picture>
             </div>
-            <span class="text-xs sm:text-sm font-semibold text-primary text-center leading-tight">Alwar Chamber of<br/>Commerce &amp; Industry</span>
+            <span class="text-xs sm:text-sm font-semibold text-white text-center leading-tight">Alwar Chamber of<br/>Commerce &amp; Industry</span>
           </div>
-          <div class="bezel card-lift p-4 sm:p-6 flex flex-col items-center justify-center h-36 sm:h-40">
-            <div class="w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center mb-3 overflow-hidden rounded-full">
+          <div class="bezel-light card-lift p-4 sm:p-6 flex flex-col items-center justify-center h-36 sm:h-40">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center mb-3 overflow-hidden rounded-full bg-white">
               <img src="/images/actual/lub-logo.png" alt="Laghu Udhyog Bharti" class="w-full h-full object-contain"  loading="lazy" width="500" height="220" />
             </div>
-            <span class="text-xs sm:text-sm font-semibold text-primary text-center leading-tight">Laghu Udhyog<br/>Bharti</span>
+            <span class="text-xs sm:text-sm font-semibold text-white text-center leading-tight">Laghu Udhyog<br/>Bharti</span>
           </div>
       </div>
     </div>
