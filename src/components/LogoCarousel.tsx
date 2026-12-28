@@ -76,7 +76,7 @@ export function LogoCarousel() {
   return (
     <div
       ref={containerRef}
-      className="relative overflow-hidden py-8"
+      className="relative overflow-hidden py-8 [touch-action:pan-y]"
       tabIndex={0}
       role="region"
       aria-label="Our clients (pauses on hover or focus)"

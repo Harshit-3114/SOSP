@@ -28,7 +28,7 @@ const whatsapp = `https://wa.me/${import.meta.env.PUBLIC_WHATSAPP_NUMBER || "919
     </div>
     <div>
       <label class="block text-xs uppercase text-primary font-semibold mb-2 tracking-wider" for={`${pid}-email`}>Email Address *</label>
-      <input id={`${pid}-email`} name="email" type="email" required autocomplete="email" inputmode="email" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" placeholder="your@email.com" />
+      <input id={`${pid}-email`} name="email" type="email" required autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-all" placeholder="your@email.com" />
     </div>
   </div>
 
