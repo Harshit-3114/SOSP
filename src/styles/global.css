@@ -76,7 +76,7 @@
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
     -webkit-text-size-adjust: 100%;
-    overscroll-behavior: none;
+    overscroll-behavior: auto;
   }
 body {
   font-family: "Hanken Grotesk", system-ui, sans-serif;
@@ -84,7 +84,7 @@ body {
   -webkit-text-size-adjust: 100%;
   color: var(--color-on-surface);
   background-color: var(--color-background);
-  overscroll-behavior: none;
+  overscroll-behavior: auto;
 }
 
 input,
