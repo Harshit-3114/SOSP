@@ -126,7 +126,7 @@ button:active {
 .glass-dark { background: linear-gradient(135deg, rgba(0,52,26,.64), rgba(0,90,45,.48)); backdrop-filter: blur(26px) saturate(175%); -webkit-backdrop-filter: blur(26px) saturate(175%); border: 1px solid rgba(255,255,255,.38); box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 24px 60px rgba(0,30,15,.28); color: #ffffff; }
 .glass-chip-dark { background: linear-gradient(135deg, rgba(0,45,22,.58), rgba(0,45,22,.42)); backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%); border: 1px solid rgba(255,255,255,.42); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 8px 20px rgba(0,30,15,.22); }
 .glass-tile { background-color: rgba(255,255,255,.10); backdrop-filter: blur(12px) saturate(150%); -webkit-backdrop-filter: blur(12px) saturate(150%); border: 1px solid rgba(255,255,255,.28); box-shadow: inset 0 1px 0 rgba(255,255,255,.22); transition: background-color 250ms var(--ease-out); }
-.glass-card { background: linear-gradient(150deg, rgba(255,255,255,.92), rgba(255,255,255,.64)); border: 1px solid rgba(0,107,49,.14); box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 10px 30px rgba(0,60,30,.08); }
+.glass-card { background: linear-gradient(150deg, rgba(255,255,255,.98), rgba(255,255,255,.90)); border: 1px solid rgba(0,107,49,.28); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 16px 36px rgba(0,60,30,.14); }
 .glass-header { background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.89)); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%); border: 1px solid rgba(0,107,49,.22); box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 8px 24px rgba(0,60,30,.10); transition: box-shadow 250ms var(--ease-out); }
 .header-scrolled .glass-header { box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 14px 36px rgba(0,60,30,.16); }
 .icon-orb { background: linear-gradient(135deg, #00a34d, #006b31 60%, #005224); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 10px 24px rgba(0,107,49,.35); }
@@ -152,7 +152,7 @@ button:active {
 .hero-in { animation: hero-rise 600ms var(--ease-out) both; }
 
 /* High-end passes: double-bezel shells, button-in-button, nav underline, grain */
-.bezel { padding: 6px; border-radius: 2rem; background: linear-gradient(150deg, rgba(0,107,49,.12), rgba(255,255,255,.55)); border: 1px solid rgba(0,107,49,.16); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 18px 40px rgba(0,60,30,.12); }
+.bezel { padding: 6px; border-radius: 2rem; background: linear-gradient(150deg, rgba(0,135,63,.24), rgba(0,107,49,.10)); border: 1px solid rgba(0,107,49,.30); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 18px 40px rgba(0,60,30,.16); }
 .btn-icon { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 9999px; background: rgba(255,255,255,.18); box-shadow: inset 0 1px 0 rgba(255,255,255,.35); transition: transform 250ms var(--ease-out), background-color 250ms var(--ease-out); flex-shrink: 0; }
 @media (hover: hover) and (pointer: fine) { .group:hover .btn-icon { transform: translate(2px,-2px) scale(1.06); background-color: rgba(255,255,255,.3); } }
 .nav-link { position: relative; }
