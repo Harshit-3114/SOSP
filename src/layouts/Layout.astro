@@ -26,6 +26,7 @@ const pageTitle = title === "Home"
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="theme-color" content="#006b31" />
     <meta name="color-scheme" content="light" />
+    <link rel="preload" href="/fonts/MaterialSymbolsOutlined.woff2" as="font" type="font/woff2" crossorigin />
     <title>{pageTitle}</title>
     {description && <meta name="description" content={description} />}
     <meta name="robots" content="index, follow" />
@@ -146,18 +147,18 @@ const pageTitle = title === "Home"
             "@type": "OfferCatalog",
             "name": "Steel Packaging Products",
             "itemListElement": [
-              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Corrugated Steel Cable Drum", "description": "Reusable steel alternative to wooden cable drums; retains 30-35% of its cost when sold as scrap.", "image": "https://www.sospackaging.com/images/actual/Steel_cableDrum.webp" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Process Drum", "description": "Heavy-duty steel drums for in-house cable twisting, sheathing and extrusion lines, made to customer specification.", "image": "https://www.sospackaging.com/images/product-process-drum.webp" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "MS Tie Rod", "description": "Galvanised mild-steel tie rods that clamp drum halves together during transport and handling.", "image": "https://www.sospackaging.com/images/actual/M.S_Tie_Rods.webp" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Hybrid Drum", "description": "Steel structure combined with PVC sheet; an economical, lighter option for smaller drums.", "image": "https://www.sospackaging.com/images/actual/hybrid_drum.webp" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Export Drum", "description": "Steel drums manufactured to international export standards for safe ocean freight and container loading.", "image": "https://www.sospackaging.com/images/actual/Export_Quality_drum.webp" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Refurbished Drum", "description": "Inspected, cleaned and reconditioned steel cable drums offering significant cost savings.", "image": "https://www.sospackaging.com/images/actual/Drum.webp" } }
+              { "@type": "Offer", "itemOffered": { "@type": "Thing", "name": "Corrugated Steel Cable Drum", "description": "Reusable steel alternative to wooden cable drums; retains 30-35% of its cost when sold as scrap.", "image": "https://www.sospackaging.com/images/actual/Steel_cableDrum.webp" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Thing", "name": "Process Drum", "description": "Heavy-duty steel drums for in-house cable twisting, sheathing and extrusion lines, made to customer specification.", "image": "https://www.sospackaging.com/images/product-process-drum.webp" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Thing", "name": "MS Tie Rod", "description": "Galvanised mild-steel tie rods that clamp drum halves together during transport and handling.", "image": "https://www.sospackaging.com/images/actual/M.S_Tie_Rods.webp" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Thing", "name": "Hybrid Drum", "description": "Steel structure combined with PVC sheet; an economical, lighter option for smaller drums.", "image": "https://www.sospackaging.com/images/actual/hybrid_drum.webp" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Thing", "name": "Export Drum", "description": "Steel drums manufactured to international export standards for safe ocean freight and container loading.", "image": "https://www.sospackaging.com/images/actual/Export_Quality_drum.webp" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Thing", "name": "Refurbished Drum", "description": "Inspected, cleaned and reconditioned steel cable drums offering significant cost savings.", "image": "https://www.sospackaging.com/images/actual/Drum.webp" } }
             ]
           }
         }
       ]
     })} />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://script.google.com https://va.vercel.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; frame-src https://www.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://va.vercel.com; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://script.google.com https://va.vercel.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; frame-src https://www.google.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://va.vercel.com; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
   </head>
   <body data-page="default" class="bg-background text-on-surface antialiased pt-[116px]">
