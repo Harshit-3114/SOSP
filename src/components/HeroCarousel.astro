@@ -5,16 +5,16 @@ import Icon from "./Icon.astro";
 // reserved for the Cabreel page. hero_6 is the SOSP F-596 gate; the two
 // hero_sosp_* photos are SOSP's own IndiaMART listing photos (enhanced).
 const images = [
-  { src: "/images/actual/hero_6.webp", alt: "Shree Om Sai Packaging facility entrance", w: 2400, h: 1800 },
-  { src: "/images/actual/hero_sosp_red_drums.webp", alt: "Red steel cable drums in the SOSP yard", w: 1599, h: 900 },
-  { src: "/images/actual/hero_sosp_green_drum.webp", alt: "Green corrugated steel cable drum in the SOSP workshop", w: 816, h: 873 },
+  { src: "/images/actual/hero_6.webp", jpg: "/images/actual/hero_6.jpg", alt: "Shree Om Sai Packaging facility entrance", w: 2400, h: 1800 },
+  { src: "/images/actual/hero_sosp_red_drums.webp", jpg: "/images/actual/hero_sosp_red_drums.jpg", alt: "Red steel cable drums in the SOSP yard", w: 1599, h: 900 },
+  { src: "/images/actual/hero_sosp_green_drum.webp", jpg: "/images/actual/hero_sosp_green_drum.jpg", alt: "Green corrugated steel cable drum in the SOSP workshop", w: 816, h: 873 },
 ];
 ---
 
 <div class="absolute inset-0 z-0" id="hero-carousel">
   {images.map((img, i) => (
-    <img
-      src={img.src}
+    <picture><source srcset={img.src} type="image/webp"><img
+      src={img.jpg}
       alt={img.alt}
       width={img.w}
       height={img.h}
@@ -22,7 +22,7 @@ const images = [
       fetchpriority={i === 0 ? "high" : undefined}
       class="hero-slide absolute inset-0 w-full h-full object-cover text-transparent bg-surface-container-low"
       style={`opacity: ${i === 0 ? 1 : 0}`}
-    />
+    /></picture>
   ))}
   <button
     id="hero-toggle"

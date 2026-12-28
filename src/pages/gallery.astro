@@ -2,6 +2,7 @@
 import Icon from "../components/Icon.astro";
 import Layout from "../layouts/Layout.astro";
 
+const jpgOf = (src: string) => src.replace(/\.webp$/, ".jpg");
 const awards = [
   { src: "/images/actual/award.webp", alt: "Award recognition" },
   { src: "/images/actual/msme_award.webp", alt: "MSME Award" },
@@ -180,12 +181,12 @@ const initiatives = [
       {awards.map((award) => (
         <div class="group card-pop rounded-xl overflow-hidden hover:shadow-lg transition-[box-shadow] duration-200">
           <div class="aspect-square bg-surface-container-low relative overflow-hidden">
-            <img
-              src={award.src}
+            <picture><source srcset={award.src} type="image/webp"><img
+              src={jpgOf(award.src)}
               alt={award.alt}
               loading="lazy"
               class="absolute inset-0 w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-250 ease-[cubic-bezier(0.77,0,0.175,1)]"
-            />
+            /></picture>
           </div>
         </div>
       ))}
@@ -226,7 +227,7 @@ const initiatives = [
                   </div>
                 ) : (
                   <div class="aspect-[4/3] bg-surface-container-low relative overflow-hidden">
-                    <img src={item.src} alt={item.alt} loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-250 ease-[cubic-bezier(0.77,0,0.175,1)]" />
+                    <picture><source srcset={item.src} type="image/webp"><img src={jpgOf(item.src)} alt={item.alt} loading="lazy" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-250 ease-[cubic-bezier(0.77,0,0.175,1)]" /></picture>
                   </div>
                 )}
               </div>
