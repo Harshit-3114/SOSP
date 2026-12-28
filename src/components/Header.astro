@@ -18,8 +18,8 @@ const isActive = (href: string) => {
 };
 ---
 
-<header class="fixed top-0 w-full z-50" style="padding-top: env(safe-area-inset-top, 0px);">
-  <div class="ticker-bar bg-primary text-white text-xs font-semibold uppercase tracking-wider overflow-hidden h-9 flex items-center relative z-50">
+<header id="site-header" class="fixed top-0 w-full z-50" style="padding-top: env(safe-area-inset-top, 0px);">
+  <div class="ticker-bar ticker-gradient text-white text-xs font-semibold uppercase tracking-wider overflow-hidden h-9 flex items-center relative z-50">
     <div class="ticker-track flex whitespace-nowrap">
       <span class="mx-8">OUR MOTTO IS SAVE WOOD, GO GREEN BY USING OUR ECO-FRIENDLY STEEL CABLE DRUMS</span>
       <span class="mx-8">STEEL CABLE DRUMS ARE REUSABLE UP TO 3 TIMES</span>
@@ -32,7 +32,7 @@ const isActive = (href: string) => {
       <span data-icon-pause><Icon name="pause" class="text-base" /></span><span data-icon-play class="hidden"><Icon name="play_arrow" class="text-base" /></span>
     </button>
   </div>
-  <div class="h-20 bg-surface-container-lowest border-b border-border-gray shadow-sm relative z-50">
+  <div class="glass-header h-20 relative z-50">
     <div class="max-w-[1280px] mx-auto px-4 md:px-8 h-full flex items-center justify-between">
     <a href="/" class="flex items-center gap-2 font-bold text-xl text-primary shrink-0" aria-label="Home" id="header-logo-link">
       <img
@@ -65,7 +65,7 @@ const isActive = (href: string) => {
     <a
       href="/brochure.pdf"
       data-brochure="header_desktop"
-      class="hidden md:inline-flex border border-primary text-primary text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary/5 transition-[background-color,transform,scale] duration-200 items-center gap-1.5"
+      class="pressable hidden md:inline-flex border border-primary text-primary text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary/5 transition-[background-color,transform,scale] duration-200 items-center gap-1.5"
       download
     >
       <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
@@ -73,7 +73,7 @@ const isActive = (href: string) => {
     </a>
     <a
       href="/contact"
-      class="pressable hidden md:inline-flex bg-success-green text-white text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary transition-[background-color,transform,scale] duration-200"
+      class="pressable btn-sheen btn-primary-grad hidden md:inline-flex text-white text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary transition-[background-color,transform,scale] duration-200"
     >
       Get a Quote
     </a>
@@ -85,7 +85,7 @@ const isActive = (href: string) => {
 
   <div id="mobile-overlay" class="hidden fixed inset-0 bg-black/40 z-40 md:hidden transition-opacity duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] opacity-0"></div>
 
-  <div id="mobile-menu" class="hidden md:hidden relative z-50 max-h-[calc(100dvh-116px)] overflow-y-auto overscroll-contain bg-surface-container-lowest border-t border-border-gray shadow-xl transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] -translate-y-2 opacity-0 scale-[0.97] [transform-origin:top_right]">
+  <div id="mobile-menu" class="hidden md:hidden relative z-50 max-h-[calc(100dvh-116px)] overflow-y-auto overscroll-contain glass-light border-t border-border-gray shadow-xl transition-[transform,opacity] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] -translate-y-2 opacity-0 scale-[0.97] [transform-origin:top_right]">
     <div class="px-4 py-6 space-y-1">
       {navLinks.map((link) => (
         <a
@@ -119,6 +119,7 @@ const isActive = (href: string) => {
   .ticker-track.paused {
     animation-play-state: paused;
   }
+  .ticker-gradient { background-image: linear-gradient(90deg, #004d22, #007d38 50%, #004d22); }
   @keyframes ticker-scroll {
     0% { transform: translateX(0); }
     100% { transform: translateX(-50%); }
@@ -205,4 +206,9 @@ const isActive = (href: string) => {
       }
     });
   }
+
+  const siteHeader = document.getElementById("site-header");
+  const onScrollHeader = () => siteHeader?.classList.toggle("header-scrolled", window.scrollY > 8);
+  window.addEventListener("scroll", onScrollHeader, { passive: true });
+  onScrollHeader();
 </script>
