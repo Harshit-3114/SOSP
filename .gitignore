@@ -18,3 +18,9 @@ Thumbs.db
 
 .vscode/
 .idea/
+.vercel
+.env*
+
+# Local-only photo candidates (includes third-party product photos
+# pulled for approval; approved picks live under public/images/)
+photo-candidates-from-web/

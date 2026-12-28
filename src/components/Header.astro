@@ -62,6 +62,7 @@ const isActive = (href: string) => {
 
     <a
       href="/brochure.pdf"
+      data-brochure="header_desktop"
       class="hidden md:inline-flex bg-success-green text-white text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary transition-all duration-200 items-center gap-1.5"
       download
     >
@@ -94,7 +95,7 @@ const isActive = (href: string) => {
           {link.label}
         </a>
       ))}
-      <a href="/brochure.pdf" class="block mt-4 bg-success-green text-white text-center font-semibold px-6 py-4 rounded-lg uppercase tracking-wider flex items-center justify-center gap-2" download>
+      <a href="/brochure.pdf" data-brochure="header_mobile" class="block mt-4 bg-success-green text-white text-center font-semibold px-6 py-4 rounded-lg uppercase tracking-wider flex items-center justify-center gap-2" download>
         <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
         Brochure
       </a>
@@ -120,6 +121,26 @@ const isActive = (href: string) => {
 </style>
 
 <script>
+  import { track } from "@vercel/analytics";
+
+  // Enquiry-intent instrumentation. Questions it answers:
+  // 1) How many visitors download the brochure / click enquiry / WhatsApp?
+  // 2) Which product do they enquire about?
+  // Labels are bounded sets (product slugs, pages, header/mobile) - no PII.
+  document.addEventListener("click", (ev) => {
+    const a = ev.target.closest?.("a");
+    if (!a) return;
+    const href = a.getAttribute("href") || "";
+    if (href === "/brochure.pdf") {
+      track("brochure_downloaded", { location: a.dataset.brochure ?? "site" });
+    } else if (href.startsWith("/contact")) {
+      const product = new URL(href, location.origin).searchParams.get("product") ?? "general";
+      track("enquiry_clicked", { product, page: location.pathname });
+    } else if (href.includes("wa.me")) {
+      track("whatsapp_clicked", { page: location.pathname });
+    }
+  });
+
   const btn = document.getElementById("mobile-menu-btn");
   const menu = document.getElementById("mobile-menu");
   const overlay = document.getElementById("mobile-overlay");

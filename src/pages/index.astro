@@ -287,9 +287,9 @@ import HeroCarousel from "../components/HeroCarousel.astro";
           </div>
           <div class="bg-surface-container-lowest rounded-xl border border-border-gray p-4 sm:p-6 flex flex-col items-center justify-center h-36 sm:h-40 hover:shadow-md transition-all duration-300">
             <div class="w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center mb-3 overflow-hidden rounded-full">
-              <img src="/images/actual/Chamber_Of_Commerce_logo.webp" alt="Chamber of Commerce" class="w-full h-full object-contain" />
+              <img src="/images/actual/Chamber_Of_Commerce_logo.webp" alt="Alwar Chamber of Commerce & Industry" class="w-full h-full object-contain" />
             </div>
-            <span class="text-xs sm:text-sm font-semibold text-primary text-center leading-tight">Chamber of<br/>Commerce</span>
+            <span class="text-xs sm:text-sm font-semibold text-primary text-center leading-tight">Alwar Chamber of<br/>Commerce &amp; Industry</span>
           </div>
           <div class="bg-surface-container-lowest rounded-xl border border-border-gray p-4 sm:p-6 flex flex-col items-center justify-center h-36 sm:h-40 hover:shadow-md transition-all duration-300">
             <div class="w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center mb-3 overflow-hidden rounded-full">
@@ -380,6 +380,7 @@ import HeroCarousel from "../components/HeroCarousel.astro";
         </div>
         <div class="order-1 lg:order-2 lg:col-span-3 p-6 md:p-10">
           <form id="quote-form" class="space-y-6">
+            <div class="hidden" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <label class="block text-xs uppercase text-primary font-semibold mb-2 tracking-wider" for="q-company">Company Name <span class="text-outline font-normal normal-case">(optional)</span></label>
@@ -487,6 +488,8 @@ import HeroCarousel from "../components/HeroCarousel.astro";
 </Layout>
 
 <script>
+  import { track } from "@vercel/analytics";
+
   const Q_SCRIPT_ID = import.meta.env.PUBLIC_GAS_SCRIPT_ID;
   const Q_GAS_URL = Q_SCRIPT_ID ? `https://script.google.com/macros/s/${Q_SCRIPT_ID}/exec` : null;
   const Q_MIN_INTERVAL = 5000;
@@ -511,8 +514,19 @@ import HeroCarousel from "../components/HeroCarousel.astro";
     const form = e.target;
     const status = document.getElementById("quote-form-status");
     const btn = form.querySelector('button[type="submit"]');
+    const products = [...form.querySelectorAll('input[name="unit-type"]:checked')].map((i) => i.value).join(",") || "none";
+    const trackResult = (result, extra = {}) => track("quote_form_submitted", { form: "home", result, products, ...extra });
+
+    if (form.querySelector('input[name="website"]')?.value) {
+      trackResult("bot_trap");
+      status.textContent = "Thanks for submitting! We'll get back to you shortly.";
+      status.className = "text-sm text-green-600 text-center";
+      status.classList.remove("hidden");
+      return;
+    }
 
     if (!Q_GAS_URL) {
+      trackResult("not_configured");
       status.textContent = "Form is not yet configured. Please email us directly at info@sospackaging.com";
       status.className = "text-sm text-red-600 text-center";
       status.classList.remove("hidden");
@@ -522,6 +536,7 @@ import HeroCarousel from "../components/HeroCarousel.astro";
     const raw = new FormData(form);
     const email = qSanitize(raw.get("email") || "");
     if (!qIsValidEmail(email)) {
+      trackResult("validation_error", { field: "email" });
       status.textContent = "Please enter a valid email address.";
       status.className = "text-sm text-red-600 text-center";
       status.classList.remove("hidden");
@@ -529,6 +544,7 @@ import HeroCarousel from "../components/HeroCarousel.astro";
     }
 
     if (!qSanitize(raw.get("name") || "")) {
+      trackResult("validation_error", { field: "name" });
       status.textContent = "Please enter your name.";
       status.className = "text-sm text-red-600 text-center";
       status.classList.remove("hidden");
@@ -536,6 +552,7 @@ import HeroCarousel from "../components/HeroCarousel.astro";
     }
 
     if (!qSanitize(raw.get("message") || "")) {
+      trackResult("validation_error", { field: "message" });
       status.textContent = "Please enter a message.";
       status.className = "text-sm text-red-600 text-center";
       status.classList.remove("hidden");
@@ -548,17 +565,19 @@ import HeroCarousel from "../components/HeroCarousel.astro";
     qLastSubmit = now;
 
     for (const [key] of raw.entries()) {
-      if (key === "consent" || key === "attachment") continue;
+      if (key === "consent" || key === "attachment" || key === "website") continue;
       const val = raw.get(key);
       if (typeof val === "string") raw.set(key, qSanitize(val));
     }
 
+    const startedAt = performance.now();
     try {
       const res = await fetch(Q_GAS_URL, {
         method: "POST",
         body: raw,
       });
       if (res.ok) {
+        trackResult("success", { durationMs: Math.round(performance.now() - startedAt) });
         status.textContent = "Thanks for submitting! We'll get back to you shortly.";
         status.className = "text-sm text-green-600 text-center";
         form.reset();
@@ -566,6 +585,7 @@ import HeroCarousel from "../components/HeroCarousel.astro";
         throw new Error("Failed");
       }
     } catch {
+      trackResult("network_error", { durationMs: Math.round(performance.now() - startedAt) });
       status.textContent = "Something went wrong. Please email us directly at info@sospackaging.com";
       status.className = "text-sm text-red-600 text-center";
     }
