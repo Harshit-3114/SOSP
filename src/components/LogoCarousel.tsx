@@ -1,7 +1,6 @@
 "use client";
 
-import { motion, useMotionValue, animate } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const clients = [
   { name: "Havells", img: "/images/actual/clients/havells.png", w: 1552, h: 270 },
@@ -20,77 +19,22 @@ const clients = [
 ];
 
 export function LogoCarousel() {
-  const x = useMotionValue(0);
-  const paused = useRef(false);
+  const [paused, setPaused] = useState(false);
+  const [reduced, setReduced] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
-  const controlsRef = useRef<ReturnType<typeof animate> | null>(null);
-  const lastHalfWidthRef = useRef(0);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const startAnimation = () => {
-      if (mq.matches) return;
-      if (paused.current) return;
-      if (containerRef.current) {
-        const track = containerRef.current.firstChild as HTMLElement;
-        if (track) {
-          const halfWidth = track.scrollWidth / 2;
-          if (!halfWidth) return;
-          lastHalfWidthRef.current = halfWidth;
-          const current = x.get();
-          const start = ((current % halfWidth) - halfWidth) % halfWidth;
-          if (start !== current) x.set(start);
-          if (controlsRef.current) controlsRef.current.stop();
-          const remainingDistance = halfWidth - Math.abs(start);
-          controlsRef.current = animate(x, [start, -halfWidth], {
-            duration: 20 * (remainingDistance / halfWidth),
-            ease: "linear",
-            onComplete: () => {
-              if (!paused.current) startAnimation();
-            },
-          });
-        }
-      }
-    };
-
-    startAnimation();
-
-    let resizeTimer: ReturnType<typeof setTimeout> | undefined;
-    const handleResize = () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => {
-        if (!containerRef.current) return;
-        const track = containerRef.current.firstChild as HTMLElement;
-        if (!track) return;
-        const halfWidth = track.scrollWidth / 2;
-        if (!halfWidth) return;
-        if (Math.abs(halfWidth - lastHalfWidthRef.current) <= 1) return;
-        lastHalfWidthRef.current = halfWidth;
-        startAnimation();
-      }, 150);
-    };
-    const observer = new ResizeObserver(handleResize);
-    if (containerRef.current) observer.observe(containerRef.current);
-
-    const handlePause = () => {
-      paused.current = true;
-      if (controlsRef.current) controlsRef.current.stop();
-    };
-    const handleResume = () => {
-      paused.current = false;
-      startAnimation();
-    };
+    setReduced(mq.matches);
 
     const handleMqChange = (e: MediaQueryListEvent) => {
-      if (e.matches) {
-        controlsRef.current?.stop();
-      } else if (!paused.current) {
-        startAnimation();
-      }
+      setReduced(e.matches);
     };
     mq.addEventListener("change", handleMqChange);
 
     const el = containerRef.current;
+    const handlePause = () => setPaused(true);
+    const handleResume = () => setPaused(false);
     el?.addEventListener("mouseenter", handlePause);
     el?.addEventListener("mouseleave", handleResume);
     el?.addEventListener("focusin", handlePause);
@@ -98,27 +42,23 @@ export function LogoCarousel() {
 
     return () => {
       mq.removeEventListener("change", handleMqChange);
-      clearTimeout(resizeTimer);
-      observer.disconnect();
-      controlsRef.current?.stop();
       el?.removeEventListener("mouseenter", handlePause);
       el?.removeEventListener("mouseleave", handleResume);
       el?.removeEventListener("focusin", handlePause);
       el?.removeEventListener("focusout", handleResume);
     };
-  }, [x]);
+  }, []);
 
   return (
     <div
       ref={containerRef}
-      className="relative overflow-hidden py-8 [touch-action:pan-y]"
+      className={`relative ${reduced ? "overflow-visible" : "overflow-hidden"} py-8 [touch-action:pan-y]`}
       tabIndex={0}
       role="region"
       aria-label="Our clients (pauses on hover or focus)"
     >
-      <motion.div
-        className="flex gap-4 items-center"
-        style={{ x }}
+      <div
+        className={`logo-track flex gap-4 items-center${paused ? " paused" : ""}${reduced ? " logo-track-static" : ""}`}
       >
         {[...clients, ...clients].map((client, i) => (
           <div
@@ -130,7 +70,7 @@ export function LogoCarousel() {
             <span>{client.name}</span>
           </div>
         ))}
-      </motion.div>
+      </div>
     </div>
   );
 }

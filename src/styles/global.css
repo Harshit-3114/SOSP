@@ -8,6 +8,7 @@
 
 @import "tailwindcss" source(none);
 @source "../";
+@custom-variant finehover (@media (hover: hover) and (pointer: fine));
 
 @theme {
   --color-primary: #006b31;
@@ -122,34 +123,32 @@ button:active {
 }
 
 /* Liquid glass materials (blur only where backdrop varies) */
-.glass-light { background: linear-gradient(135deg, rgba(255,255,255,.92), rgba(255,255,255,.78)); backdrop-filter: blur(20px) saturate(160%); -webkit-backdrop-filter: blur(20px) saturate(160%); border: 1px solid rgba(255,255,255,.8); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 16px 40px rgba(0,60,30,.12); }
-.glass-dark { background: linear-gradient(135deg, rgba(0,52,26,.64), rgba(0,90,45,.48)); backdrop-filter: blur(26px) saturate(175%); -webkit-backdrop-filter: blur(26px) saturate(175%); border: 1px solid rgba(255,255,255,.38); box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 24px 60px rgba(0,30,15,.28); color: #ffffff; }
+.glass-light { background: linear-gradient(135deg, rgba(255,255,255,.97), rgba(255,255,255,.93)); border: 1px solid rgba(255,255,255,.8); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 16px 40px rgba(0,60,30,.12); }
+.glass-dark { background: linear-gradient(135deg, rgba(0,52,26,.72), rgba(0,90,45,.58)); backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%); border: 1px solid rgba(255,255,255,.38); box-shadow: inset 0 1px 0 rgba(255,255,255,.32), 0 24px 60px rgba(0,30,15,.28); color: #ffffff; }
 .glass-chip-dark { background: linear-gradient(135deg, rgba(0,45,22,.58), rgba(0,45,22,.42)); backdrop-filter: blur(14px) saturate(160%); -webkit-backdrop-filter: blur(14px) saturate(160%); border: 1px solid rgba(255,255,255,.42); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 8px 20px rgba(0,30,15,.22); }
-.glass-tile { background-color: rgba(255,255,255,.10); backdrop-filter: blur(12px) saturate(150%); -webkit-backdrop-filter: blur(12px) saturate(150%); border: 1px solid rgba(255,255,255,.28); box-shadow: inset 0 1px 0 rgba(255,255,255,.22); transition: background-color 250ms var(--ease-out); }
+.glass-tile { background-color: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); box-shadow: inset 0 1px 0 rgba(255,255,255,.22); transition: background-color 250ms var(--ease-out); }
 .glass-card { background: linear-gradient(150deg, rgba(255,255,255,.98), rgba(255,255,255,.90)); border: 1px solid rgba(0,107,49,.28); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 16px 36px rgba(0,60,30,.14); }
 .glass-header { background: #ffffff; border: 1px solid rgba(0,107,49,.22); box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 8px 24px rgba(0,60,30,.10); transition: box-shadow 250ms var(--ease-out); }
 .header-scrolled .glass-header { box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 14px 36px rgba(0,60,30,.16); }
 .icon-orb { background: linear-gradient(135deg, #00a34d, #006b31 60%, #005224); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 10px 24px rgba(0,107,49,.35); }
 .btn-primary-grad { background-image: linear-gradient(135deg, #00a34d, #007d38 55%, #006b31); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 10px 24px rgba(0,107,49,.32); }
 .btn-sheen { position: relative; overflow: hidden; isolation: isolate; }
-.btn-sheen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 32%, rgba(255,255,255,.38) 50%, transparent 68%); transform: translateX(-130%); transition: transform 450ms var(--ease-out); pointer-events: none; }
+.btn-sheen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 32%, rgba(255,255,255,.38) 50%, transparent 68%); transform: translateX(-130%); transition: transform 300ms var(--ease-out); pointer-events: none; }
 @media (hover: hover) and (pointer: fine) { .btn-sheen:hover::after { transform: translateX(130%); } }
-.card-lift { transition: transform 250ms var(--ease-out), box-shadow 250ms var(--ease-out), border-color 250ms var(--ease-out); }
-.zoom-host img { transition: transform 300ms var(--ease-in-out); }
+.card-lift { transition: box-shadow 250ms var(--ease-out), border-color 250ms var(--ease-out); }
 .quote-link svg { transition: transform 200ms var(--ease-out); }
-.feature-cell { transition: transform 250ms var(--ease-out), background-color 250ms var(--ease-out); }
+.feature-cell { transition: background-color 250ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) {
-  .card-lift:hover, .card-lift:focus-within { transform: translateY(-4px); border-color: rgba(0,135,63,.38); box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 22px 44px rgba(0,80,40,.18); }
-  .zoom-host:hover img { transform: scale(1.06); }
   .glass-tile:hover { background-color: rgba(255,255,255,.19); }
   .quote-link:hover svg { transform: translateX(3px); }
-  .feature-cell:hover { transform: translateY(-3px); background-color: rgba(255,255,255,.10); }
+  .feature-cell:hover { background-color: rgba(255,255,255,.10); }
 }
 .section-glow { background-image: radial-gradient(640px circle at 12% 0%, rgba(0,135,63,.11), transparent 62%), radial-gradient(720px circle at 88% 100%, rgba(0,107,49,.09), transparent 62%); }
 .band-green { background-color: #005224; background-image: radial-gradient(820px 320px at 14% 0%, rgba(121,252,155,.20), transparent 62%), radial-gradient(720px 340px at 92% 105%, rgba(0,167,77,.28), transparent 62%), linear-gradient(120deg, #004d22, #006b31 55%, #00873f); }
 .panel-gradient { background-image: linear-gradient(160deg, #f2f8f3, #e3f1e7 55%, #d9ecdf); }
-@keyframes hero-rise { from { opacity: 0; transform: translateY(16px) scale(.985); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(16px) scale(.97); } to { opacity: 1; transform: none; } }
 .hero-in { animation: hero-rise 600ms var(--ease-out) both; }
+.hero-in-404 { animation: hero-rise 400ms var(--ease-out) both; }
 
 /* High-end passes: double-bezel shells, button-in-button, nav underline, grain */
 .bezel { padding: 6px; border-radius: 2rem; background: linear-gradient(150deg, rgba(0,135,63,.24), rgba(0,107,49,.10)); border: 1px solid rgba(0,107,49,.30); box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 18px 40px rgba(0,60,30,.16); }
@@ -163,25 +162,16 @@ button:active {
 @media (hover: hover) and (pointer: fine) { .group:hover .btn-icon { transform: translate(2px,-2px) scale(1.06); background-color: rgba(255,255,255,.3); } }
 .nav-link { position: relative; }
 .nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: 15px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #00873f, #79fc9b); transform: scaleX(0); transform-origin: left; transition: transform 250ms var(--ease-out); }
-@media (hover: hover) { .nav-link:hover::after { transform: scaleX(1); } }
+@media (hover: hover) and (pointer: fine) { .nav-link:hover::after { transform: scaleX(1); } }
 .nav-active::after { transform: scaleX(1); }
-@keyframes menu-link-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-#mobile-menu:not(.hidden) a { animation: menu-link-in 350ms var(--ease-out) both; }
-#mobile-menu:not(.hidden) a:nth-child(1) { animation-delay: 20ms; }
-#mobile-menu:not(.hidden) a:nth-child(2) { animation-delay: 55ms; }
-#mobile-menu:not(.hidden) a:nth-child(3) { animation-delay: 90ms; }
-#mobile-menu:not(.hidden) a:nth-child(4) { animation-delay: 125ms; }
-#mobile-menu:not(.hidden) a:nth-child(5) { animation-delay: 160ms; }
-#mobile-menu:not(.hidden) a:nth-child(6) { animation-delay: 195ms; }
-#mobile-menu:not(.hidden) a:nth-child(7) { animation-delay: 230ms; }
-#mobile-menu:not(.hidden) a:nth-child(8) { animation-delay: 265ms; }
-#mobile-menu:not(.hidden) a:nth-child(9) { animation-delay: 300ms; }
-body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .028; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E"); }
-
 .hero-chip { animation: hero-rise 500ms var(--ease-out) both; }
 .hero-chip:nth-child(1) { animation-delay: 300ms; }
 .hero-chip:nth-child(2) { animation-delay: 380ms; }
 .hero-chip:nth-child(3) { animation-delay: 460ms; }
+.logo-track { animation: logo-scroll 20s linear infinite; padding-right: 1rem; }
+@keyframes logo-scroll { to { transform: translateX(-50%); } }
+.logo-track.paused { animation-play-state: paused; }
+.logo-track-static { flex-wrap: wrap; animation: none; }
 #scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 80; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, #79fc9b, #00a34d, #006b31); pointer-events: none; }
 .quote-link { position: relative; }
 .quote-link::after { content: ""; position: absolute; left: 0; bottom: 6px; height: 2px; width: 100%; border-radius: 2px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 250ms var(--ease-out); }
@@ -190,6 +180,10 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-event
   .glass-light, .glass-card, .glass-header { background: rgba(255,255,255,.97); backdrop-filter: none; -webkit-backdrop-filter: none; }
   .glass-dark, .glass-chip-dark { background: rgba(0,52,26,.96); backdrop-filter: none; -webkit-backdrop-filter: none; }
   .glass-tile { background-color: rgba(0,60,30,.35); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  .glass-dark, .glass-chip-dark { background: #06351c; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .glass-light, .glass-card, .glass-tile { background: #ffffff; backdrop-filter: none; -webkit-backdrop-filter: none; border-width: 2px; }
 }
 
 
@@ -209,8 +203,14 @@ select {
   caret-color: var(--color-primary);
 }
 
+::view-transition-old(*) { animation: page-fade-out 200ms var(--ease-out) both; }
+::view-transition-new(*) { animation: page-fade-in 200ms var(--ease-out) both; }
+@keyframes page-fade-out { from { opacity: 1; filter: blur(0); } to { opacity: 0; filter: blur(2px); } }
+@keyframes page-fade-in { from { opacity: 0; filter: blur(2px); } to { opacity: 1; filter: blur(0); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  *, *::before, *::after { animation-delay: 0s !important; transition-delay: 0s !important; }
+  ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   html {
     scroll-behavior: auto;
   }
@@ -223,8 +223,10 @@ select {
   #ticker-toggle, #hero-toggle { display: none; }
   .ticker-track { flex-wrap: wrap; white-space: normal; }
   .ticker-bar { height: auto; min-height: 2.25rem; padding-block: 0.25rem; }
-  .card-lift:hover, .card-lift:focus-within, .feature-cell:hover, .zoom-host:hover img, .quote-link:hover svg { transform: none !important; }
-  .nav-link::after { transform: scaleX(1) !important; }
+  .feature-cell:hover, .quote-link:hover svg, button:active, .pressable:active, .group-open\:rotate-180 { transform: none !important; }
+  button:active, .pressable:active { scale: none !important; }
+  .group-open\:rotate-180 { rotate: none !important; }
+  .nav-link::after, .quote-link::after { transform: scaleX(1) !important; }
   .group:hover .btn-icon { transform: none !important; }
   #scroll-progress { display: none; }
 }
@@ -234,4 +236,23 @@ kbd,
 samp {
   text-transform: none;
 }
+}
+/* Plan 017 menu stagger lives unlayered: Tailwind's utilities layer would otherwise override this transition on the nav links (transition-colors from plan 019). Color/background 200ms values are plan 019's for these links. */
+#mobile-menu a { opacity: 0; transform: translateY(10px); transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out), color 200ms var(--ease-out), background-color 200ms var(--ease-out); }
+#mobile-menu.menu-open a { opacity: 1; transform: none; }
+#mobile-menu.menu-open a:nth-child(1) { transition-delay: 0ms; }
+#mobile-menu.menu-open a:nth-child(2) { transition-delay: 25ms; }
+#mobile-menu.menu-open a:nth-child(3) { transition-delay: 50ms; }
+#mobile-menu.menu-open a:nth-child(4) { transition-delay: 75ms; }
+#mobile-menu.menu-open a:nth-child(5) { transition-delay: 100ms; }
+#mobile-menu.menu-open a:nth-child(6) { transition-delay: 125ms; }
+#mobile-menu.menu-open a:nth-child(7) { transition-delay: 150ms; }
+#mobile-menu.menu-open a:nth-child(8) { transition-delay: 175ms; }
+#mobile-menu.menu-open a:nth-child(9) { transition-delay: 200ms; }
+#mobile-menu:not(.menu-open) a { transition-delay: 0s; }
+/* Unlayered: must beat Astro's @layer astro fade rules for its named transition group (plan 025 fix). */
+::view-transition-old(*) { animation: page-fade-out 200ms var(--ease-out) both; }
+::view-transition-new(*) { animation: page-fade-in 200ms var(--ease-out) both; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

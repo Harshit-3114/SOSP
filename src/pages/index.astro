@@ -26,11 +26,11 @@ import EnquiryForm from "../components/EnquiryForm.astro";
           Engineered precision meets environmental responsibility. We provide heavy-duty steel cable drums and industrial packaging designed to replace traditional wood — offering superior durability and a lower carbon footprint.
         </p>
         <div class="flex flex-col sm:flex-row gap-4">
-          <a href="/contact" class="pressable btn-sheen btn-primary-grad text-white font-semibold uppercase tracking-wider px-6 py-3.5 rounded-full hover:-translate-y-0.5 transition-[background-color,transform,scale] duration-200 inline-flex items-center justify-center gap-3 text-sm">
+          <a href="/contact" class="pressable btn-sheen btn-primary-grad text-white font-semibold uppercase tracking-wider px-6 py-3.5 rounded-full finehover:-translate-y-0.5 transition-[background-color,transform,scale] duration-200 ease-out inline-flex items-center justify-center gap-3 text-sm">
             Get a Quote
             <span class="btn-icon"><Icon name="arrow_forward" class="text-lg" /></span>
           </a>
-          <a href="#products" class="glass-chip-dark pressable text-white font-semibold uppercase tracking-wider px-6 py-3.5 rounded-full transition-[background-color,border-color,transform,scale] duration-200 inline-flex items-center justify-center text-sm">
+          <a href="#products" class="glass-chip-dark pressable text-white font-semibold uppercase tracking-wider px-6 py-3.5 rounded-full transition-[background-color,border-color,transform,scale] duration-200 ease-out inline-flex items-center justify-center text-sm">
             Explore Products
           </a>
         </div>
@@ -48,7 +48,7 @@ import EnquiryForm from "../components/EnquiryForm.astro";
     <div class="card-green rounded-[2rem]">
           <h2 class="sr-only">Why choose SOSP</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/20">
-        <ScrollReveal client:visible variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0 } }} transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1], delay: 0 }}>
+        <ScrollReveal client:visible variants={{ hidden: { opacity: 0, transform: "translateY(16px)" }, visible: { opacity: 1, transform: "translateY(0px)" } }} transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1], delay: 0 }}>
         <div class="feature-cell p-8 flex flex-col items-start gap-4">
           <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center text-primary shadow-lg">
             <Icon name="design_services" class="text-3xl" />
@@ -57,7 +57,7 @@ import EnquiryForm from "../components/EnquiryForm.astro";
           <p class="text-base text-white/85 leading-relaxed">Tailored steel drum dimensions and specifications designed precisely to your engineering constraints.</p>
         </div>
         </ScrollReveal>
-        <ScrollReveal client:visible variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0 } }} transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1], delay: 0.06 }}>
+        <ScrollReveal client:visible variants={{ hidden: { opacity: 0, transform: "translateY(16px)" }, visible: { opacity: 1, transform: "translateY(0px)" } }} transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1], delay: 0.06 }}>
         <div class="feature-cell p-8 flex flex-col items-start gap-4">
           <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center text-primary shadow-lg">
             <Icon name="verified" class="text-3xl" />
@@ -66,7 +66,7 @@ import EnquiryForm from "../components/EnquiryForm.astro";
           <p class="text-base text-white/85 leading-relaxed">ISO 9001:2015, ISO 14001:2015 & ISO 45001:2018 certified — quality, environment, and safety management.</p>
         </div>
         </ScrollReveal>
-        <ScrollReveal client:visible variants={{ hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0 } }} transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1], delay: 0.12 }}>
+        <ScrollReveal client:visible variants={{ hidden: { opacity: 0, transform: "translateY(16px)" }, visible: { opacity: 1, transform: "translateY(0px)" } }} transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1], delay: 0.12 }}>
         <div class="feature-cell p-8 flex flex-col items-start gap-4">
           <div class="w-14 h-14 rounded-full bg-white flex items-center justify-center text-primary shadow-lg">
             <Icon name="factory" class="text-3xl" />

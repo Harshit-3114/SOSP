@@ -23,8 +23,8 @@ export type ScrollRevealProps = {
 };
 
 const defaultVariants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0 },
+  hidden: { opacity: 0, transform: "translateY(16px)" },
+  visible: { opacity: 1, transform: "translateY(0px)" },
 };
 
 export function ScrollReveal({
@@ -60,7 +60,7 @@ export function ScrollReveal({
         if (once) setIsViewed(true);
       }}
       ref={ref}
-      transition={reduce ? { duration: 0 } : transition ?? { duration: 0.6, ease: "easeOut" }}
+      transition={reduce ? { duration: 0 } : transition ?? { duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
       variants={variants}
     >
       {children}
