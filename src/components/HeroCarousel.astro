@@ -20,7 +20,7 @@ const images = [
       height={img.h}
       loading={i === 0 ? "eager" : "lazy"}
       fetchpriority={i === 0 ? "high" : undefined}
-      class="hero-slide absolute inset-0 w-full h-full object-cover"
+      class="hero-slide absolute inset-0 w-full h-full object-cover text-transparent bg-surface-container-low"
       style={`opacity: ${i === 0 ? 1 : 0}`}
     />
   ))}
@@ -67,6 +67,11 @@ const images = [
   }
 
   function nextSlide() {
+    var target = slides[(current + 1) % total];
+    if (target && !(target.complete && target.naturalWidth > 0)) {
+      target.loading = "eager";
+      return;
+    }
     showSlide((current + 1) % total);
   }
 
