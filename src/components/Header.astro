@@ -18,7 +18,7 @@ const isActive = (href: string) => {
 ---
 
 <header class="fixed top-0 w-full z-50" style="padding-top: env(safe-area-inset-top, 0px);">
-  <div class="bg-primary text-white text-xs font-semibold uppercase tracking-wider overflow-hidden h-9 flex items-center relative">
+  <div class="bg-primary text-white text-xs font-semibold uppercase tracking-wider overflow-hidden h-9 flex items-center relative z-50">
     <div class="ticker-track flex whitespace-nowrap">
       <span class="mx-8">OUR MOTTO IS SAVE WOOD, GO GREEN BY USING OUR ECO-FRIENDLY STEEL CABLE DRUMS</span>
       <span class="mx-8">STEEL CABLE DRUMS ARE REUSABLE UP TO 3 TIMES</span>
@@ -31,7 +31,7 @@ const isActive = (href: string) => {
       <span class="material-symbols-outlined text-base" aria-hidden="true">pause</span>
     </button>
   </div>
-  <div class="h-20 bg-surface-container-lowest border-b border-border-gray shadow-sm">
+  <div class="h-20 bg-surface-container-lowest border-b border-border-gray shadow-sm relative z-50">
     <div class="max-w-[1280px] mx-auto px-4 md:px-8 h-full flex items-center justify-between">
     <a href="/" class="flex items-center gap-2 font-bold text-xl text-primary shrink-0" aria-label="Home" id="header-logo-link">
       <img
@@ -86,7 +86,7 @@ const isActive = (href: string) => {
 
   <div id="mobile-overlay" class="hidden fixed inset-0 bg-black/40 z-40 md:hidden transition-opacity duration-300 opacity-0"></div>
 
-  <div id="mobile-menu" class="hidden md:hidden bg-surface-container-lowest border-t border-border-gray shadow-xl transition-all duration-300 -translate-y-2 opacity-0">
+  <div id="mobile-menu" class="hidden md:hidden relative z-50 max-h-[calc(100dvh-116px)] overflow-y-auto overscroll-contain bg-surface-container-lowest border-t border-border-gray shadow-xl transition-all duration-300 -translate-y-2 opacity-0">
     <div class="px-4 py-6 space-y-1">
       {navLinks.map((link) => (
         <a
