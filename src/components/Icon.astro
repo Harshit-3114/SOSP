@@ -1,0 +1,16 @@
+---
+import { ICON_PATHS, ICON_UPM } from "./icon-paths";
+
+const { name, class: cls = "" } = Astro.props;
+const d = ICON_PATHS[name] ?? "";
+---
+
+<svg
+  viewBox={`0 0 ${ICON_UPM} ${ICON_UPM}`}
+  fill="currentColor"
+  aria-hidden="true"
+  class:list={["inline-block shrink-0 align-[-0.125em]", cls]}
+  style="width:1em;height:1em"
+>
+  <path transform={`translate(0 ${ICON_UPM}) scale(1 -1)`} d={d}></path>
+</svg>

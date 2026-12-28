@@ -1,4 +1,5 @@
 ---
+import Icon from "../components/Icon.astro";
 import Layout from "../layouts/Layout.astro";
 import { RevealSection } from "../components/RevealSection";
 import { AnimatedCounter } from "../components/AnimatedCounter";
@@ -16,7 +17,7 @@ import EnquiryForm from "../components/EnquiryForm.astro";
     <div class="max-w-[1280px] mx-auto px-4 md:px-8 relative z-20 w-full">
       <div class="max-w-3xl">
         <div class="inline-flex items-center gap-2 px-4 py-2 bg-surface-container-low rounded-full mb-6 border border-border-gray">
-          <span class="material-symbols-outlined text-primary-container text-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">eco</span>
+          <Icon name="eco" class="text-primary-container text-sm" />
           <span class="text-xs uppercase tracking-widest text-primary font-semibold">Save Wood, Go Green</span>
         </div>
         <h1 class="text-4xl md:text-6xl font-extrabold text-primary mb-6 leading-tight tracking-tight">
@@ -28,7 +29,7 @@ import EnquiryForm from "../components/EnquiryForm.astro";
         <div class="flex flex-col sm:flex-row gap-4">
           <a href="/contact" class="bg-success-green text-white font-semibold uppercase tracking-wider px-8 py-4 rounded hover:bg-primary hover:-translate-y-0.5 transition-all duration-200 text-center text-sm">
             Get a Quote
-            <span class="material-symbols-outlined ml-1 align-middle text-lg" aria-hidden="true">arrow_forward</span>
+            <Icon name="arrow_forward" class="ml-1 align-middle text-lg" />
           </a>
           <a href="#products" class="bg-surface-container-lowest text-primary font-semibold uppercase tracking-wider px-8 py-4 rounded border border-border-gray hover:border-primary-container transition-all duration-200 text-center text-sm">
             Explore Products
@@ -45,21 +46,21 @@ import EnquiryForm from "../components/EnquiryForm.astro";
       <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border-gray">
         <div class="p-8 flex flex-col items-start gap-4">
           <div class="w-14 h-14 rounded-full bg-primary-container flex items-center justify-center text-white">
-            <span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">design_services</span>
+            <Icon name="design_services" class="text-3xl" />
           </div>
           <h3 class="text-xl font-bold text-primary">Custom Requests</h3>
           <p class="text-base text-on-surface-variant leading-relaxed">Tailored steel drum dimensions and specifications designed precisely to your engineering constraints.</p>
         </div>
         <div class="p-8 flex flex-col items-start gap-4">
           <div class="w-14 h-14 rounded-full bg-primary-container flex items-center justify-center text-white">
-            <span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">verified</span>
+            <Icon name="verified" class="text-3xl" />
           </div>
           <h3 class="text-xl font-bold text-primary">ISO Certified</h3>
           <p class="text-base text-on-surface-variant leading-relaxed">ISO 9001:2015, ISO 14001:2015 & ISO 45001:2018 certified — quality, environment, and safety management.</p>
         </div>
         <div class="p-8 flex flex-col items-start gap-4">
           <div class="w-14 h-14 rounded-full bg-primary-container flex items-center justify-center text-white">
-            <span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">factory</span>
+            <Icon name="factory" class="text-3xl" />
           </div>
           <h3 class="text-xl font-bold text-primary">High Capacity</h3>
           <p class="text-base text-on-surface-variant leading-relaxed">Robust production lines capable of fulfilling large-scale industrial orders with rapid turnaround times — 450–500 MT/month, 45–50 drums/day.</p>
@@ -85,7 +86,7 @@ import EnquiryForm from "../components/EnquiryForm.astro";
           <h3 class="text-lg md:text-xl font-bold text-primary mb-2 md:mb-3">Corrugated Steel Cable Drums</h3>
           <p class="text-sm md:text-base text-on-surface-variant mb-4 md:mb-6 flex-1 leading-relaxed">Corrugated Steel Cable Drums are an alternate for wooden drums. They can be used more than one time! Also they have a recovery cost of at least 30% by scrapping them. They are eco friendly as they avoid using wood.</p>
           <a href="/contact?product=corrugated-steel-cable-drum" class="text-sm uppercase tracking-wider text-primary hover:text-success-green transition-colors font-semibold inline-flex items-center gap-1 py-3 min-h-[44px]">
-            Request Quote <span class="material-symbols-outlined text-sm" aria-hidden="true">request_quote</span>
+            Request Quote <Icon name="request_quote" class="text-sm" />
           </a>
         </div>
       </div>
@@ -99,7 +100,7 @@ import EnquiryForm from "../components/EnquiryForm.astro";
           <h3 class="text-lg md:text-xl font-bold text-primary mb-2 md:mb-3">Process Drums</h3>
           <p class="text-sm md:text-base text-on-surface-variant mb-4 md:mb-6 flex-1 leading-relaxed">Specialized heavy-duty steel containers designed for in-house cable twisting, sheathing, and extrusion lines with seamless integration into existing production lines.</p>
           <a href="/contact?product=process-drum" class="text-sm uppercase tracking-wider text-primary hover:text-success-green transition-colors font-semibold inline-flex items-center gap-1 py-3 min-h-[44px]">
-            Request Quote <span class="material-symbols-outlined text-sm" aria-hidden="true">request_quote</span>
+            Request Quote <Icon name="request_quote" class="text-sm" />
           </a>
         </div>
       </div>
@@ -113,7 +114,7 @@ import EnquiryForm from "../components/EnquiryForm.astro";
           <h3 class="text-lg md:text-xl font-bold text-primary mb-2 md:mb-3">M.S Tie Rods</h3>
           <p class="text-sm md:text-base text-on-surface-variant mb-4 md:mb-6 flex-1 leading-relaxed">High-strength mild steel tie rods providing critical tension and reinforcement to keep steel cable drums intact during transport and handling.</p>
           <a href="/contact?product=ms-tie-rod" class="text-sm uppercase tracking-wider text-primary hover:text-success-green transition-colors font-semibold inline-flex items-center gap-1 py-3 min-h-[44px]">
-            Request Quote <span class="material-symbols-outlined text-sm" aria-hidden="true">request_quote</span>
+            Request Quote <Icon name="request_quote" class="text-sm" />
           </a>
         </div>
       </div>
@@ -127,7 +128,7 @@ import EnquiryForm from "../components/EnquiryForm.astro";
           <h3 class="text-lg md:text-xl font-bold text-primary mb-2 md:mb-3">Hybrid Drums</h3>
           <p class="text-sm md:text-base text-on-surface-variant mb-4 md:mb-6 flex-1 leading-relaxed">Hybrid Drums are a combination of steel structure & PVC sheet. They are economical as compared to steel cable drums. They are also eco friendly as they also avoid using wood. Can be used for smaller size drums.</p>
             <a href="/contact?product=hybrid-drum" class="text-sm uppercase tracking-wider text-primary hover:text-success-green transition-colors font-semibold inline-flex items-center gap-1 py-3 min-h-[44px]">
-              Request Quote <span class="material-symbols-outlined text-sm" aria-hidden="true">request_quote</span>
+              Request Quote <Icon name="request_quote" class="text-sm" />
             </a>
           </div>
         </div>
@@ -141,7 +142,7 @@ import EnquiryForm from "../components/EnquiryForm.astro";
           <h3 class="text-lg md:text-xl font-bold text-primary mb-2 md:mb-3">Export Drums</h3>
           <p class="text-sm md:text-base text-on-surface-variant mb-4 md:mb-6 flex-1 leading-relaxed">Manufactured to international export standards, our drums are engineered for safe ocean freight and global shipping, meeting the most rigorous logistical demands.</p>
           <a href="/contact?product=export-drum" class="text-sm uppercase tracking-wider text-primary hover:text-success-green transition-colors font-semibold inline-flex items-center gap-1 py-3 min-h-[44px]">
-            Request Quote <span class="material-symbols-outlined text-sm" aria-hidden="true">request_quote</span>
+            Request Quote <Icon name="request_quote" class="text-sm" />
           </a>
         </div>
       </div>
@@ -155,7 +156,7 @@ import EnquiryForm from "../components/EnquiryForm.astro";
           <h3 class="text-lg md:text-xl font-bold text-primary mb-2 md:mb-3">Refurbished Drums</h3>
           <p class="text-sm md:text-base text-on-surface-variant mb-4 md:mb-6 flex-1 leading-relaxed">Cost-effective refurbished steel cable drums that undergo thorough inspection and reconditioning, reducing packaging costs while maintaining reliable performance.</p>
           <a href="/contact?product=refurbished-drum" class="text-sm uppercase tracking-wider text-primary hover:text-success-green transition-colors font-semibold inline-flex items-center gap-1 py-3 min-h-[44px]">
-            Request Quote <span class="material-symbols-outlined text-sm" aria-hidden="true">request_quote</span>
+            Request Quote <Icon name="request_quote" class="text-sm" />
           </a>
         </div>
       </div>
@@ -187,14 +188,14 @@ import EnquiryForm from "../components/EnquiryForm.astro";
         </p>
         <ul class="space-y-4">
           <li class="flex items-start gap-3">
-            <span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+            <Icon name="check_circle" class="text-primary-container" />
             <div>
               <span class="font-semibold text-primary text-sm">Eco-Friendly Focus</span>
               <p class="text-sm text-on-surface-variant">Replacing single-use wood with infinitely recyclable steel.</p>
             </div>
           </li>
           <li class="flex items-start gap-3">
-            <span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+            <Icon name="check_circle" class="text-primary-container" />
             <div>
               <span class="font-semibold text-primary text-sm">Engineering Excellence</span>
               <p class="text-sm text-on-surface-variant">Precision manufacturing meeting strict global standards.</p>
@@ -215,35 +216,35 @@ import EnquiryForm from "../components/EnquiryForm.astro";
         </div>
         <div class="flex flex-wrap md:flex-nowrap justify-center gap-x-3 gap-y-1 items-center opacity-80 hover:opacity-100 transition-opacity">
           <div class="flex items-center gap-1.5">
-            <span class="material-symbols-outlined text-xl sm:text-2xl shrink-0" aria-hidden="true">verified_user</span>
+            <Icon name="verified_user" class="text-xl sm:text-2xl shrink-0" />
             <div class="leading-tight">
               <div class="text-[10px] sm:text-xs uppercase tracking-wider font-semibold whitespace-nowrap">TUV Rheinland</div>
               <div class="text-[8px] sm:text-[10px] text-on-primary/70 whitespace-nowrap">Certified</div>
             </div>
           </div>
           <div class="flex items-center gap-1.5">
-            <span class="material-symbols-outlined text-xl sm:text-2xl shrink-0" aria-hidden="true">workspace_premium</span>
+            <Icon name="workspace_premium" class="text-xl sm:text-2xl shrink-0" />
             <div class="leading-tight">
               <div class="text-[10px] sm:text-xs uppercase tracking-wider font-semibold whitespace-nowrap">ISO 9001:2015</div>
               <div class="text-[8px] sm:text-[10px] text-on-primary/70 whitespace-nowrap">Quality Management</div>
             </div>
           </div>
           <div class="flex items-center gap-1.5">
-            <span class="material-symbols-outlined text-xl sm:text-2xl shrink-0" aria-hidden="true">eco</span>
+            <Icon name="eco" class="text-xl sm:text-2xl shrink-0" />
             <div class="leading-tight">
               <div class="text-[10px] sm:text-xs uppercase tracking-wider font-semibold whitespace-nowrap">ISO 14001:2015</div>
               <div class="text-[8px] sm:text-[10px] text-on-primary/70 whitespace-nowrap">Environmental Management</div>
             </div>
           </div>
           <div class="flex items-center gap-1.5">
-            <span class="material-symbols-outlined text-xl sm:text-2xl shrink-0" aria-hidden="true">health_and_safety</span>
+            <Icon name="health_and_safety" class="text-xl sm:text-2xl shrink-0" />
             <div class="leading-tight">
               <div class="text-[10px] sm:text-xs uppercase tracking-wider font-semibold whitespace-nowrap">ISO 45001:2018</div>
               <div class="text-[8px] sm:text-[10px] text-on-primary/70 whitespace-nowrap">Health & Safety</div>
             </div>
           </div>
           <div class="flex items-center gap-1.5">
-            <span class="material-symbols-outlined text-xl sm:text-2xl shrink-0 text-success-green" aria-hidden="true">stars</span>
+            <Icon name="stars" class="text-xl sm:text-2xl shrink-0 text-success-green" />
             <div class="leading-tight">
               <div class="text-[10px] sm:text-xs uppercase tracking-wider font-semibold whitespace-nowrap">ZED Gold</div>
               <div class="text-[8px] sm:text-[10px] text-on-primary/70 whitespace-nowrap">Certified</div>
@@ -279,7 +280,7 @@ import EnquiryForm from "../components/EnquiryForm.astro";
             <div class="space-y-6">
               <div class="flex items-center gap-4">
                 <div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-primary-container">
-                  <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+                  <Icon name="location_on" />
                 </div>
                 <div>
                   <div class="text-xs uppercase tracking-wider text-outline font-semibold mb-1">Headquarters</div>
@@ -288,7 +289,7 @@ import EnquiryForm from "../components/EnquiryForm.astro";
               </div>
               <div class="flex items-center gap-4">
                 <div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-primary-container">
-                  <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+                  <Icon name="mail" />
                 </div>
                 <div>
                   <div class="text-xs uppercase tracking-wider text-outline font-semibold mb-1">Email Us</div>
@@ -297,7 +298,7 @@ import EnquiryForm from "../components/EnquiryForm.astro";
               </div>
               <div class="flex items-center gap-4">
                 <div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-primary-container">
-                  <span class="material-symbols-outlined" aria-hidden="true">call</span>
+                  <Icon name="call" />
                 </div>
                 <div>
                   <div class="text-xs uppercase tracking-wider text-outline font-semibold mb-1">Call Us</div>

@@ -1,4 +1,5 @@
 ---
+import Icon from "../components/Icon.astro";
 import Layout from "../layouts/Layout.astro";
 import { RevealSection } from "../components/RevealSection";
 import { AnimatedCounter } from "../components/AnimatedCounter";
@@ -13,7 +14,7 @@ import { AnimatedCounter } from "../components/AnimatedCounter";
     <div class="absolute inset-0 bg-gradient-to-r from-neutral-dark/80 to-primary/80"></div>
     <div class="relative z-10 text-center px-4 md:px-8 max-w-[1280px] mx-auto flex flex-col items-center">
       <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs uppercase tracking-widest font-semibold mb-6 shadow-lg backdrop-blur-sm">
-        <span class="material-symbols-outlined text-sm" aria-hidden="true">eco</span>
+        <Icon name="eco" class="text-sm" />
         Est. 2008
       </span>
       <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 drop-shadow-lg">About Us</h1>
@@ -30,7 +31,7 @@ import { AnimatedCounter } from "../components/AnimatedCounter";
         <div class="absolute -right-16 -top-16 w-40 h-40 rounded-full bg-primary-container/5 group-hover:scale-150 transition-transform duration-500"></div>
         <div class="relative z-10">
           <div class="w-12 h-12 rounded-lg bg-primary-container text-white flex items-center justify-center mb-6">
-            <span class="material-symbols-outlined text-2xl" aria-hidden="true">visibility</span>
+            <Icon name="visibility" class="text-2xl" />
           </div>
           <h2 class="text-2xl md:text-3xl font-bold text-primary mb-6">Our Vision</h2>
           <div class="w-12 h-1 bg-success-green mb-6"></div>
@@ -43,7 +44,7 @@ import { AnimatedCounter } from "../components/AnimatedCounter";
         <div class="absolute -left-16 -bottom-16 w-40 h-40 rounded-full bg-success-green/5 group-hover:scale-150 transition-transform duration-500"></div>
         <div class="relative z-10">
           <div class="w-12 h-12 rounded-lg bg-success-green text-white flex items-center justify-center mb-6">
-            <span class="material-symbols-outlined text-2xl" aria-hidden="true">track_changes</span>
+            <Icon name="track_changes" class="text-2xl" />
           </div>
           <h2 class="text-2xl md:text-3xl font-bold text-primary mb-6">Our Mission</h2>
           <div class="w-12 h-1 bg-success-green mb-6"></div>
@@ -82,7 +83,7 @@ import { AnimatedCounter } from "../components/AnimatedCounter";
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
           <div class="flex items-start gap-4">
             <div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-on-secondary-container" aria-hidden="true">recycling</span>
+              <Icon name="recycling" class="text-on-secondary-container" />
             </div>
             <div>
               <h4 class="text-sm uppercase tracking-wider text-neutral-dark font-semibold mb-1">100% Recyclable</h4>
@@ -91,7 +92,7 @@ import { AnimatedCounter } from "../components/AnimatedCounter";
           </div>
           <div class="flex items-start gap-4">
             <div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-on-secondary-container" aria-hidden="true">precision_manufacturing</span>
+              <Icon name="precision_manufacturing" class="text-on-secondary-container" />
             </div>
             <div>
               <h4 class="text-sm uppercase tracking-wider text-neutral-dark font-semibold mb-1">Engineered Precision</h4>
@@ -140,7 +141,7 @@ import { AnimatedCounter } from "../components/AnimatedCounter";
           <div class="absolute right-0 top-0 w-64 h-64 bg-surface-container-low rounded-bl-full opacity-50 group-hover:scale-110 transition-transform duration-500 z-0"></div>
           <div class="relative z-10">
             <div class="w-12 h-12 rounded-lg bg-primary-container text-white flex items-center justify-center mb-6 shadow-sm">
-              <span class="material-symbols-outlined" aria-hidden="true">factory</span>
+              <Icon name="factory" />
             </div>
             <h3 class="text-xs uppercase tracking-widest text-on-surface-variant font-semibold mb-2">Monthly Production Capacity</h3>
             <div class="flex flex-col gap-4">
@@ -160,7 +161,7 @@ import { AnimatedCounter } from "../components/AnimatedCounter";
         </div>
         <div class="bg-surface-container-lowest rounded-xl p-8 border border-border-gray shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-center text-center">
           <div class="mx-auto w-12 h-12 rounded-lg bg-surface-container-highest text-primary-container flex items-center justify-center mb-4">
-            <span class="material-symbols-outlined" aria-hidden="true">inventory_2</span>
+            <Icon name="inventory_2" />
           </div>
           <div class="text-3xl font-bold text-neutral-dark mb-1">45-50</div>
           <h3 class="text-xs uppercase tracking-widest text-on-surface-variant font-semibold">Drums Per Day</h3>
@@ -174,7 +175,7 @@ import { AnimatedCounter } from "../components/AnimatedCounter";
             <h3 class="text-xs uppercase tracking-widest text-on-surface-variant font-semibold mb-4">Certifications</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
               <div class="flex items-center gap-4 bg-surface-container-low rounded-lg p-4 border border-border-gray/50 md:col-span-2">
-                <span class="material-symbols-outlined text-success-green text-4xl shrink-0" aria-hidden="true">stars</span>
+                <Icon name="stars" class="text-success-green text-4xl shrink-0" />
                 <div>
                   <div class="text-sm font-bold text-primary">ZED Gold Certification</div>
                   <p class="text-xs text-on-surface-variant">First ZED Gold Certified Steel Cable Drum Unit in India — recognized for excellence in quality, environment, safety, and energy management under the ZED (Zero Effect Zero Defect) scheme.</p>
@@ -183,21 +184,21 @@ import { AnimatedCounter } from "../components/AnimatedCounter";
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div class="flex items-center gap-4 bg-surface-container-low rounded-lg p-4 border border-border-gray/50">
-                <span class="material-symbols-outlined text-primary-container text-4xl shrink-0" aria-hidden="true">workspace_premium</span>
+                <Icon name="workspace_premium" class="text-primary-container text-4xl shrink-0" />
                 <div>
                   <div class="text-sm font-bold text-primary">ISO 9001:2015</div>
                   <p class="text-xs text-on-surface-variant">Quality Management System — certified by TUV Rheinland for stringent quality standards in manufacturing.</p>
                 </div>
               </div>
               <div class="flex items-center gap-4 bg-surface-container-low rounded-lg p-4 border border-border-gray/50">
-                <span class="material-symbols-outlined text-primary-container text-4xl shrink-0" aria-hidden="true">eco</span>
+                <Icon name="eco" class="text-primary-container text-4xl shrink-0" />
                 <div>
                   <div class="text-sm font-bold text-primary">ISO 14001:2015</div>
                   <p class="text-xs text-on-surface-variant">Environmental Management System — framework to minimize environmental footprint, manage resources, and ensure regulatory compliance.</p>
                 </div>
               </div>
               <div class="flex items-center gap-4 bg-surface-container-low rounded-lg p-4 border border-border-gray/50">
-                <span class="material-symbols-outlined text-primary-container text-4xl shrink-0" aria-hidden="true">health_and_safety</span>
+                <Icon name="health_and_safety" class="text-primary-container text-4xl shrink-0" />
                 <div>
                   <div class="text-sm font-bold text-primary">ISO 45001:2018</div>
                   <p class="text-xs text-on-surface-variant">Occupational Health & Safety Management System — provides safe and healthy workplaces by preventing work-related injury and ill-health.</p>
@@ -218,7 +219,7 @@ import { AnimatedCounter } from "../components/AnimatedCounter";
       <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
         <div>
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded border border-white/20 text-white text-xs uppercase tracking-wider font-semibold mb-6">
-            <span class="material-symbols-outlined text-sm" aria-hidden="true">rocket_launch</span>
+            <Icon name="rocket_launch" class="text-sm" />
             Vision
           </div>
           <h2 class="text-3xl md:text-4xl font-bold mb-6">The Future Plan</h2>
@@ -228,12 +229,12 @@ import { AnimatedCounter } from "../components/AnimatedCounter";
         </div>
         <div class="grid grid-cols-2 gap-4">
           <div class="bg-white/5 backdrop-blur-sm p-6 rounded-lg border border-white/10 hover:bg-white/10 transition-colors">
-            <span class="material-symbols-outlined text-white mb-4 text-3xl" aria-hidden="true">trending_up</span>
+            <Icon name="trending_up" class="text-white mb-4 text-3xl" />
             <div class="text-xl font-bold mb-2">Returnable</div>
             <div class="text-sm text-on-primary/70">Multi-use drum program</div>
           </div>
           <div class="bg-white/5 backdrop-blur-sm p-6 rounded-lg border border-white/10 hover:bg-white/10 transition-colors mt-8">
-            <span class="material-symbols-outlined text-white mb-4 text-3xl" aria-hidden="true">precision_manufacturing</span>
+            <Icon name="precision_manufacturing" class="text-white mb-4 text-3xl" />
             <div class="text-xl font-bold mb-2">Modern Tech</div>
             <div class="text-sm text-on-primary/70">Latest production techniques</div>
           </div>

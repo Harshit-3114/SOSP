@@ -1,4 +1,5 @@
 ---
+import Icon from "./Icon.astro";
 const { currentPath = "/" } = Astro.props;
 
 const navLinks = [
@@ -28,7 +29,7 @@ const isActive = (href: string) => {
       <span class="mx-8" aria-hidden="true">STEEL CABLE DRUMS RETAIN 30-35% OF THEIR COST WHEN SOLD AS SCRAP</span>
     </div>
     <button id="ticker-toggle" type="button" aria-pressed="false" aria-label="Pause ticker" class="absolute right-2 top-1/2 -translate-y-1/2 z-10 bg-primary text-white w-8 h-8 flex items-center justify-center rounded-full hover:bg-primary-container">
-      <span class="material-symbols-outlined text-base" aria-hidden="true">pause</span>
+      <span data-icon-pause><Icon name="pause" class="text-base" /></span><span data-icon-play class="hidden"><Icon name="play_arrow" class="text-base" /></span>
     </button>
   </div>
   <div class="h-20 bg-surface-container-lowest border-b border-border-gray shadow-sm relative z-50">
@@ -78,7 +79,7 @@ const isActive = (href: string) => {
     </a>
 
     <button id="mobile-menu-btn" class="md:hidden text-primary min-w-[48px] min-h-[48px] flex items-center justify-center" aria-label="Toggle menu" aria-expanded="false">
-      <span class="material-symbols-outlined text-3xl" aria-hidden="true">menu</span>
+      <Icon name="menu" class="text-3xl" />
     </button>
   </div>
 
@@ -151,8 +152,8 @@ const isActive = (href: string) => {
     const paused = track?.classList.toggle("paused") ?? false;
     tickerToggle.setAttribute("aria-pressed", String(paused));
     tickerToggle.setAttribute("aria-label", paused ? "Play ticker" : "Pause ticker");
-    const icon = tickerToggle.querySelector(".material-symbols-outlined");
-    if (icon) icon.textContent = paused ? "play_arrow" : "pause";
+    tickerToggle.querySelector("[data-icon-pause]")?.classList.toggle("hidden", paused);
+    tickerToggle.querySelector("[data-icon-play]")?.classList.toggle("hidden", !paused);
   });
 
   const btn = document.getElementById("mobile-menu-btn");

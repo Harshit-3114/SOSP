@@ -1,4 +1,5 @@
 ---
+import Icon from "../components/Icon.astro";
 import Layout from "../layouts/Layout.astro";
 
 const faqs = [
@@ -74,7 +75,7 @@ const faqs = [
         <details class="group bg-surface-container-lowest rounded-xl border border-border-gray overflow-hidden transition-all duration-200 open:shadow-md">
           <summary class="flex items-center justify-between gap-4 p-5 md:p-6 cursor-pointer list-none text-base md:text-lg font-semibold text-primary hover:text-primary-container transition-colors">
             <span>{faq.q}</span>
-            <span class="material-symbols-outlined text-primary-container transition-transform duration-300 group-open:rotate-180 shrink-0" aria-hidden="true">expand_more</span>
+            <Icon name="expand_more" class="text-primary-container transition-transform duration-300 group-open:rotate-180 shrink-0" />
           </summary>
           <div class="px-5 md:px-6 pb-5 md:pb-6">
             <p class="text-base text-on-surface-variant leading-relaxed">{faq.a}</p>

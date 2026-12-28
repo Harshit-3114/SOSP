@@ -1,4 +1,5 @@
 ---
+import Icon from "./Icon.astro";
 // Only SOSP imagery belongs on the SOSP homepage. hero_1-hero_5 are Cabreel
 // unit photos (hero_3/hero_4 are the identical Cabreel exterior) and are
 // reserved for the Cabreel page. hero_6 is the SOSP F-596 gate; the two
@@ -30,7 +31,7 @@ const images = [
     aria-label="Pause slideshow"
     class="absolute bottom-4 right-4 z-10 w-11 h-11 rounded-full bg-black/40 text-white flex items-center justify-center hover:bg-black/60"
   >
-    <span class="material-symbols-outlined" aria-hidden="true">pause</span>
+    <span data-icon-pause><Icon name="pause" /></span><span data-icon-play class="hidden"><Icon name="play_arrow" /></span>
   </button>
 </div>
 
@@ -66,8 +67,8 @@ const images = [
     manualPaused = !manualPaused;
     toggle.setAttribute("aria-pressed", String(manualPaused));
     toggle.setAttribute("aria-label", manualPaused ? "Play slideshow" : "Pause slideshow");
-    var icon = toggle.querySelector(".material-symbols-outlined");
-    if (icon) icon.textContent = manualPaused ? "play_arrow" : "pause";
+    toggle.querySelector("[data-icon-pause]")?.classList.toggle("hidden", manualPaused);
+    toggle.querySelector("[data-icon-play]")?.classList.toggle("hidden", !manualPaused);
     startHero();
   });
 

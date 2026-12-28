@@ -1,4 +1,5 @@
 ---
+import Icon from "../components/Icon.astro";
 import Layout from "../layouts/Layout.astro";
 import EnquiryForm from "../components/EnquiryForm.astro";
 ---
@@ -46,7 +47,7 @@ import EnquiryForm from "../components/EnquiryForm.astro";
             <div class="space-y-6">
               <div class="flex items-center gap-4">
                 <div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-primary-container">
-                  <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+                  <Icon name="location_on" />
                 </div>
                 <div>
                   <div class="text-xs uppercase tracking-wider text-outline font-semibold mb-1">Address</div>
@@ -56,7 +57,7 @@ import EnquiryForm from "../components/EnquiryForm.astro";
               </div>
               <div class="flex items-center gap-4">
                 <div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-primary-container">
-                  <span class="material-symbols-outlined" aria-hidden="true">mail</span>
+                  <Icon name="mail" />
                 </div>
                 <div>
                   <div class="text-xs uppercase tracking-wider text-outline font-semibold mb-1">Email</div>
@@ -68,7 +69,7 @@ import EnquiryForm from "../components/EnquiryForm.astro";
               </div>
               <div class="flex items-center gap-4">
                 <div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-primary-container">
-                  <span class="material-symbols-outlined" aria-hidden="true">call</span>
+                  <Icon name="call" />
                 </div>
                 <div>
                   <div class="text-xs uppercase tracking-wider text-outline font-semibold mb-1">Phone</div>
