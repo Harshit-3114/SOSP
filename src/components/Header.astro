@@ -45,7 +45,7 @@ const isActive = (href: string) => {
         id="header-logo-cabreel" width="625" height="133" /></picture>
     </a>
 
-    <nav class="hidden md:flex items-center h-full gap-8">
+    <nav class="hidden md:flex items-center h-full gap-5 lg:gap-8">
       {navLinks.map((link) => (
         <a
           href={link.href}
@@ -63,7 +63,7 @@ const isActive = (href: string) => {
     <a
       href="/brochure.pdf"
       data-brochure="header_desktop"
-      class="pressable hidden md:inline-flex border border-primary text-primary text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary/5 transition-[background-color,transform,scale] duration-200 items-center gap-1.5"
+      class="pressable hidden lg:inline-flex border border-primary text-primary text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary/5 transition-[background-color,transform,scale] duration-200 items-center gap-1.5"
       download
     >
       <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
@@ -71,7 +71,7 @@ const isActive = (href: string) => {
     </a>
     <a
       href="/contact"
-      class="pressable btn-sheen btn-primary-grad hidden md:inline-flex text-white text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary transition-[background-color,transform,scale] duration-200"
+      class="pressable btn-sheen btn-primary-grad hidden md:inline-flex text-white text-sm uppercase tracking-wider font-semibold px-4 lg:px-6 py-3 rounded hover:bg-primary transition-[background-color,transform,scale] duration-200"
     >
       Get a Quote
     </a>
