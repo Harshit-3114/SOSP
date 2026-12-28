@@ -14,6 +14,9 @@ export interface Props {
 }
 
 const { title, description, canonical } = Astro.props;
+const pageTitle = title === "Home"
+  ? "Shree Om Sai Packaging | Steel Cable Drum Manufacturer in Alwar"
+  : `${title} | Shree Om Sai Packaging`;
 ---
 
 <!doctype html>
@@ -23,7 +26,7 @@ const { title, description, canonical } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
     <meta name="theme-color" content="#006b31" />
     <meta name="color-scheme" content="light" />
-    <title>{title} | SHREE OM SAI PACKAGING</title>
+    <title>{pageTitle}</title>
     {description && <meta name="description" content={description} />}
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href={canonical || `https://www.sospackaging.com${Astro.url.pathname}`} />
@@ -31,14 +34,18 @@ const { title, description, canonical } = Astro.props;
     <link rel="shortcut icon" href="/images/actual/sosp%20logo.webp" type="image/jpeg" />
 
     <ClientRouter />
-    <meta property="og:title" content={`${title} | SHREE OM SAI PACKAGING`} />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description || "Shree Om Sai Packaging - Sustainable industrial steel packaging solutions engineered for a greener future."} />
+    <meta property="og:site_name" content="Shree Om Sai Packaging" />
     <meta property="og:image" content="https://www.sospackaging.com/images/actual/hero_6.webp" />
+    <meta property="og:image:width" content="2400" />
+    <meta property="og:image:height" content="1800" />
+    <meta property="og:image:alt" content="Shree Om Sai Packaging facility entrance, Alwar" />
     <meta property="og:url" content={canonical || `https://www.sospackaging.com${Astro.url.pathname}`} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={`${title} | SHREE OM SAI PACKAGING`} />
+    <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description || "Shree Om Sai Packaging - Sustainable industrial steel packaging solutions engineered for a greener future."} />
     <meta name="twitter:image" content="https://www.sospackaging.com/images/actual/hero_6.webp" />
     <script type="application/ld+json" set:html={JSON.stringify({
@@ -54,6 +61,7 @@ const { title, description, canonical } = Astro.props;
             "url": "https://www.sospackaging.com/images/actual/sosp%20logo.webp"
           },
           "description": "Sustainable industrial steel packaging solutions engineered for a greener future.",
+          "foundingDate": "2008",
           "address": [
             {
               "@type": "PostalAddress",
@@ -79,7 +87,18 @@ const { title, description, canonical } = Astro.props;
             "contactType": "customer service",
             "availableLanguage": ["en", "hi"]
           },
-          "sameAs": []
+          "sameAs": [
+            "https://www.linkedin.com/company/shree-om-sai-packaging",
+            "https://www.indiamart.com/shree-om-sai-packaging/"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://www.sospackaging.com/#website",
+          "url": "https://www.sospackaging.com",
+          "name": "Shree Om Sai Packaging",
+          "publisher": { "@id": "https://www.sospackaging.com/#organization" },
+          "inLanguage": "en-IN"
         },
         {
           "@type": "LocalBusiness",
@@ -127,12 +146,12 @@ const { title, description, canonical } = Astro.props;
             "@type": "OfferCatalog",
             "name": "Steel Packaging Products",
             "itemListElement": [
-              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Corrugated Steel Cable Drum" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Process Drum" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "MS Tie Rod" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Hybrid Drum" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Export Drum" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Refurbished Drum" } }
+              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Corrugated Steel Cable Drum", "description": "Reusable steel alternative to wooden cable drums; retains 30-35% of its cost when sold as scrap.", "image": "https://www.sospackaging.com/images/actual/Steel_cableDrum.webp" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Process Drum", "description": "Heavy-duty steel drums for in-house cable twisting, sheathing and extrusion lines, made to customer specification.", "image": "https://www.sospackaging.com/images/product-process-drum.webp" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "MS Tie Rod", "description": "Galvanised mild-steel tie rods that clamp drum halves together during transport and handling.", "image": "https://www.sospackaging.com/images/actual/M.S_Tie_Rods.webp" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Hybrid Drum", "description": "Steel structure combined with PVC sheet; an economical, lighter option for smaller drums.", "image": "https://www.sospackaging.com/images/actual/hybrid_drum.webp" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Export Drum", "description": "Steel drums manufactured to international export standards for safe ocean freight and container loading.", "image": "https://www.sospackaging.com/images/actual/Export_Quality_drum.webp" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Refurbished Drum", "description": "Inspected, cleaned and reconditioned steel cable drums offering significant cost savings.", "image": "https://www.sospackaging.com/images/actual/Drum.webp" } }
             ]
           }
         }

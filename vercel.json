@@ -1,3 +1,11 @@
 {
-  "framework": "astro"
+  "framework": "astro",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "sospackaging.com" }],
+      "destination": "https://www.sospackaging.com/:path*",
+      "permanent": true
+    }
+  ]
 }
