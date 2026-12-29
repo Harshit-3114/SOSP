@@ -12,16 +12,17 @@ export interface Props {
   title: string;
   description?: string;
   canonical?: string;
+  robots?: string;
 }
 
-const { title, description, canonical } = Astro.props;
+const { title, description, canonical, robots = "index, follow" } = Astro.props;
 const pageTitle = title === "Home"
   ? "Shree Om Sai Packaging | Steel Cable Drum Manufacturer in Alwar"
   : `${title} | Shree Om Sai Packaging`;
 ---
 
 <!doctype html>
-<html lang="en" transition:animate="fade">
+<html lang="en-IN" transition:animate="fade">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
@@ -29,8 +30,8 @@ const pageTitle = title === "Home"
     <meta name="color-scheme" content="light" />
     <title>{pageTitle}</title>
     {description && <meta name="description" content={description} />}
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href={canonical || `https://www.sospackaging.com${Astro.url.pathname}`} />
+    <meta name="robots" content={robots} />
+    {(canonical || Astro.url.pathname !== "/404") && <link rel="canonical" href={canonical || `https://www.sospackaging.com${Astro.url.pathname}`} />}
     <link rel="icon" href="/images/actual/sosp%20logo.webp" type="image/jpeg" />
     <link rel="shortcut icon" href="/images/actual/sosp%20logo.webp" type="image/jpeg" />
 
@@ -63,6 +64,7 @@ const pageTitle = title === "Home"
           },
           "description": "Sustainable industrial steel packaging solutions engineered for a greener future.",
           "foundingDate": "2008",
+          "alternateName": "SOSP",
           "address": [
             {
               "@type": "PostalAddress",
@@ -90,7 +92,8 @@ const pageTitle = title === "Home"
           },
           "sameAs": [
             "https://www.linkedin.com/company/shree-om-sai-packaging",
-            "https://www.indiamart.com/shree-om-sai-packaging/"
+            "https://www.indiamart.com/shree-om-sai-packaging/",
+            "https://www.google.com/maps/place?q=place_id:ChIJGYi7rA6RcjkREJYyp0cxes4"
           ]
         },
         {
@@ -108,6 +111,11 @@ const pageTitle = title === "Home"
           "name": "Shree Om Sai Packaging",
           "description": "Manufacturer of corrugated steel cable drums, process drums, MS tie rods, and hybrid drums for industrial cabling and wire sectors.",
           "url": "https://www.sospackaging.com",
+          "sameAs": [
+            "https://www.linkedin.com/company/shree-om-sai-packaging",
+            "https://www.indiamart.com/shree-om-sai-packaging/",
+            "https://www.google.com/maps/place?q=place_id:ChIJGYi7rA6RcjkREJYyp0cxes4"
+          ],
           "telephone": "+91-144-2881561",
           "email": "info@sospackaging.com",
           "image": "https://www.sospackaging.com/images/actual/hero_6.webp",
@@ -121,16 +129,46 @@ const pageTitle = title === "Home"
           },
           "geo": {
             "@type": "GeoCoordinates",
-            "latitude": "27.5663",
-            "longitude": "76.6081"
+            "latitude": 27.5077835,
+            "longitude": 76.6953069
           },
           "openingHoursSpecification": [
-            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "09:00", "closes": "18:00" },
-            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "09:00", "closes": "18:00" },
-            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "09:00", "closes": "18:00" },
-            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "09:00", "closes": "18:00" },
-            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "09:00", "closes": "18:00" },
-            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "13:00" }
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": "https://schema.org/Monday",
+              "opens": "09:00",
+              "closes": "17:00"
+            },
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": "https://schema.org/Tuesday",
+              "opens": "09:00",
+              "closes": "17:00"
+            },
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": "https://schema.org/Wednesday",
+              "opens": "09:00",
+              "closes": "17:00"
+            },
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": "https://schema.org/Thursday",
+              "opens": "09:00",
+              "closes": "17:00"
+            },
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": "https://schema.org/Friday",
+              "opens": "09:00",
+              "closes": "17:00"
+            },
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": "https://schema.org/Saturday",
+              "opens": "09:00",
+              "closes": "17:00"
+            }
           ],
           "areaServed": "IN",
           "award": [
@@ -144,15 +182,15 @@ const pageTitle = title === "Home"
             "ISO 45001:2018 — Occupational Health & Safety Management System (TUV Rheinland)"
           ],
           "hasOfferCatalog": {
-            "@type": "OfferCatalog",
+            "@type": "ItemList",
             "name": "Steel Packaging Products",
             "itemListElement": [
-              { "@type": "Offer", "itemOffered": { "@type": "Thing", "name": "Corrugated Steel Cable Drum", "description": "Reusable steel alternative to wooden cable drums; retains 30–35% of its cost when sold as scrap.", "image": "https://www.sospackaging.com/images/actual/Steel_cableDrum.webp" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Thing", "name": "Process Drum", "description": "Heavy-duty steel drums for in-house cable twisting, sheathing and extrusion lines, made to customer specification.", "image": "https://www.sospackaging.com/images/product-process-drum.webp" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Thing", "name": "MS Tie Rod", "description": "Galvanised mild-steel tie rods that clamp drum halves together during transport and handling.", "image": "https://www.sospackaging.com/images/actual/M.S_Tie_Rods.webp" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Thing", "name": "Hybrid Drum", "description": "Steel structure combined with PVC sheet; an economical, lighter option for smaller drums.", "image": "https://www.sospackaging.com/images/actual/hybrid_drum.webp" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Thing", "name": "Export Drum", "description": "Steel drums manufactured to international export standards for safe ocean freight and container loading.", "image": "https://www.sospackaging.com/images/actual/Export_Quality_drum.webp" } },
-              { "@type": "Offer", "itemOffered": { "@type": "Thing", "name": "Refurbished Drum", "description": "Inspected, cleaned and reconditioned steel cable drums offering significant cost savings.", "image": "https://www.sospackaging.com/images/actual/Drum.webp" } }
+              { "@type": "ListItem", "position": 1, "item": { "@type": "Thing", "name": "Corrugated Steel Cable Drum", "description": "Reusable steel alternative to wooden cable drums; retains 30–35% of its cost when sold as scrap.", "image": "https://www.sospackaging.com/images/actual/Steel_cableDrum.webp" } },
+              { "@type": "ListItem", "position": 2, "item": { "@type": "Thing", "name": "Process Drum", "description": "Heavy-duty steel drums for in-house cable twisting, sheathing and extrusion lines, made to customer specification.", "image": "https://www.sospackaging.com/images/product-process-drum.webp" } },
+              { "@type": "ListItem", "position": 3, "item": { "@type": "Thing", "name": "MS Tie Rod", "description": "Galvanised mild-steel tie rods that clamp drum halves together during transport and handling.", "image": "https://www.sospackaging.com/images/actual/M.S_Tie_Rods.webp" } },
+              { "@type": "ListItem", "position": 4, "item": { "@type": "Thing", "name": "Hybrid Drum", "description": "Steel structure combined with PVC sheet; an economical, lighter option for smaller drums.", "image": "https://www.sospackaging.com/images/actual/hybrid_drum.webp" } },
+              { "@type": "ListItem", "position": 5, "item": { "@type": "Thing", "name": "Export Drum", "description": "Steel drums manufactured to international export standards for safe ocean freight and container loading.", "image": "https://www.sospackaging.com/images/actual/Export_Quality_drum.webp" } },
+              { "@type": "ListItem", "position": 6, "item": { "@type": "Thing", "name": "Refurbished Drum", "description": "Inspected, cleaned and reconditioned steel cable drums offering significant cost savings.", "image": "https://www.sospackaging.com/images/actual/Drum.webp" } }
             ]
           }
         }

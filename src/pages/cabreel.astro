@@ -7,7 +7,7 @@ import Layout from "../layouts/Layout.astro";
 
   <!-- Hero Banner -->
   <section class="relative w-full h-[55svh] min-h-[350px] flex items-center justify-center overflow-hidden bg-primary">
-    <picture class="absolute inset-0"><source srcset="/images/actual/hero_3.webp" type="image/webp"><img src="/images/actual/hero_3.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover " /></picture>
+    <picture class="absolute inset-0"><source srcset="/images/actual/hero_3.webp 2400w, /images/actual/hero_3-828.webp 828w" sizes="(max-width: 768px) 100vw, 1280px" type="image/webp"><img src="/images/actual/hero_3.jpg" srcset="/images/actual/hero_3.jpg 2400w, /images/actual/hero_3-828.jpg 828w" sizes="(max-width: 768px) 100vw, 1280px" width="2400" height="1351" fetchpriority="high" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover " /></picture>
     <div class="absolute inset-0 bg-gradient-to-r from-neutral-dark/80 to-primary/80"></div>
     <div class="relative z-10 text-center px-4 md:px-8 max-w-[1280px] mx-auto">
       <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs uppercase tracking-widest font-semibold mb-6 shadow-lg">

@@ -7,7 +7,7 @@ import Layout from "../layouts/Layout.astro";
 
   <!-- Hero -->
   <section class="relative w-full h-[55svh] min-h-[350px] flex items-center justify-center overflow-hidden bg-primary">
-    <picture class="absolute inset-0"><source srcset="/images/actual/hero_6.webp" type="image/webp"><img src="/images/actual/hero_6.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover " /></picture>
+    <picture class="absolute inset-0"><source srcset="/images/actual/hero_6.webp 2400w, /images/actual/hero_6-828.webp 828w" sizes="(max-width: 768px) 100vw, 1280px" type="image/webp"><img src="/images/actual/hero_6.jpg" srcset="/images/actual/hero_6.jpg 2400w, /images/actual/hero_6-828.jpg 828w" sizes="(max-width: 768px) 100vw, 1280px" width="2400" height="1800" fetchpriority="high" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover " /></picture>
     <div class="absolute inset-0 bg-gradient-to-r from-neutral-dark/80 to-primary/80"></div>
     <div class="relative z-10 text-center px-4 md:px-8 max-w-[1280px] mx-auto">
       <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 drop-shadow-lg">Our Esteemed Clients</h1>
@@ -146,6 +146,7 @@ import Layout from "../layouts/Layout.astro";
           <span class="text-sm font-semibold text-primary text-center">LS Cables India Pvt. Ltd.</span>
         </div>
       </div>
+      <div class="text-center mt-12"><a href="/contact" class="inline-flex items-center gap-2 bg-white text-primary font-semibold uppercase tracking-wider px-6 py-3.5 rounded-full hover:bg-primary-fixed transition-[background-color] duration-200">Request a quote</a></div>
     </div>
   </section>
 </Layout>

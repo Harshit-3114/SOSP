@@ -17,7 +17,7 @@ const faqs = [
   },
   {
     q: "What sizes of steel cable drums do you manufacture?",
-    a: "We manufacture a wide range of drum sizes to suit various cable and wire requirements. Please contact us with your specific dimensional requirements, and our team will provide the optimal solution.",
+    a: "We manufacture a wide range of drum sizes to suit various cable and wire requirements. Please contact us with your specific dimensional requirements, and our team will provide the optimal solution. To quote accurately, share flange diameter, barrel width, cable outer diameter/weight, and quantity.",
   },
   {
     q: "Are your drums suitable for export / ocean freight?",
@@ -49,7 +49,7 @@ const faqs = [
   },
   {
     q: "How do I request a quotation?",
-    a: "You can request a quotation by using the contact form on our website, emailing us at info@sospackaging.com, or calling us at 0144-2881561. Please provide your drum specifications, quantity, and any special requirements.",
+    a: "You can request a quotation by using the contact form on our website, emailing us at info@sospackaging.com, or calling us at 0144-2881561. Please provide your drum specifications, quantity, and any special requirements. We usually reply within 1 business day.",
   },
 ];
 ---
@@ -75,13 +75,14 @@ const faqs = [
       {faqs.map((faq, i) => (
         <details class="group card-pop rounded-xl overflow-hidden transition-[box-shadow] duration-200 ease-out open:shadow-md">
           <summary class="flex items-center justify-between gap-4 p-5 md:p-6 cursor-pointer list-none text-base md:text-lg font-semibold text-primary hover:text-primary-container transition-colors">
-            <span>{faq.q}</span>
+            <h2>{faq.q}</h2>
             <Icon name="expand_more" class="text-primary-container transition-transform duration-[250ms] ease-in-out group-open:rotate-180 shrink-0" />
           </summary>
           <div class="faq-answer"><div class="overflow-hidden px-5 md:px-6 pb-5 md:pb-6"><p class="text-base text-on-surface-variant leading-relaxed">{faq.a}</p></div></div>
         </details>
       ))}
     </div>
+    <p class="mt-8 text-center text-base text-on-surface-variant">Still have questions? <a href="/contact" class="font-semibold text-primary hover:text-primary-container underline underline-offset-4">Contact us</a> or <a href="/products" class="font-semibold text-primary hover:text-primary-container underline underline-offset-4">browse our products</a>.</p>
   </div>
 </section>
 

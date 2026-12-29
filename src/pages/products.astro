@@ -7,7 +7,7 @@ import Layout from "../layouts/Layout.astro";
 
   <!-- Hero -->
   <section class="relative w-full h-[55svh] min-h-[350px] flex items-center justify-center overflow-hidden bg-primary">
-    <picture class="absolute inset-0"><source srcset="/images/actual/hero_sosp_red_drums.webp" type="image/webp"><img src="/images/actual/hero_sosp_red_drums.jpg" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover " /></picture>
+    <picture class="absolute inset-0"><source srcset="/images/actual/hero_sosp_red_drums.webp 1599w, /images/actual/hero_sosp_red_drums-828.webp 828w" sizes="(max-width: 768px) 100vw, 1280px" type="image/webp"><img src="/images/actual/hero_sosp_red_drums.jpg" srcset="/images/actual/hero_sosp_red_drums.jpg 1599w, /images/actual/hero_sosp_red_drums-828.jpg 828w" sizes="(max-width: 768px) 100vw, 1280px" width="1599" height="900" fetchpriority="high" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover " /></picture>
     <div class="absolute inset-0 bg-gradient-to-r from-neutral-dark/80 to-primary/80"></div>
     <div class="relative z-10 text-center px-4 md:px-8 max-w-[1280px] mx-auto">
       <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 drop-shadow-lg">Products</h1>
@@ -35,7 +35,7 @@ import Layout from "../layouts/Layout.astro";
   <section class="py-24 px-4 md:px-8 band-green">
     <div class="max-w-[1280px] mx-auto">
     <div class="space-y-24">
-      <div class="card-pop grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-10 items-center p-6 md:p-10">
+      <div id="corrugated-steel-cable-drums" class="card-pop grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-10 items-center p-6 md:p-10 scroll-mt-32">
         <div class="bg-surface-container-low rounded-xl h-72 flex items-center justify-center shadow-sm border border-border-gray overflow-hidden relative">
           <picture><source srcset="/images/actual/Steel_cableDrum.webp 1600w, /images/actual/Steel_cableDrum-828.webp 828w" sizes="(max-width: 768px) 92vw, 400px" type="image/webp"><img src="/images/actual/Steel_cableDrum.jpg" alt="Corrugated Steel Cable Drum" class="absolute inset-0 w-full h-full object-cover text-transparent"  loading="lazy" width="1600" height="1200" srcset="/images/actual/Steel_cableDrum.jpg 1600w, /images/actual/Steel_cableDrum-828.jpg 828w" sizes="(max-width: 768px) 92vw, 400px" /></picture>
           
@@ -50,12 +50,12 @@ import Layout from "../layouts/Layout.astro";
           </p>
           <a href="/contact?product=corrugated-steel-cable-drum" class="inline-flex items-center gap-2 bg-success-green text-white text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary transition-[background-color,transform,scale] duration-200 ease-out pressable">
             <Icon name="request_quote" class="text-lg" />
-            Enquire Now
+            Enquire about Corrugated Steel Cable Drums
           </a>
         </div>
       </div>
 
-      <div class="card-pop grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-10 items-center p-6 md:p-10">
+      <div id="process-drums" class="card-pop grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-10 items-center p-6 md:p-10 scroll-mt-32">
         <div class="order-2 lg:order-1">
           <h2 class="text-2xl md:text-3xl font-bold text-primary mb-6">Process Drums</h2>
           <p class="text-base text-on-surface-variant leading-relaxed mb-4">
@@ -66,7 +66,7 @@ import Layout from "../layouts/Layout.astro";
           </p>
           <a href="/contact?product=process-drum" class="inline-flex items-center gap-2 bg-success-green text-white text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary transition-[background-color,transform,scale] duration-200 ease-out pressable">
             <Icon name="request_quote" class="text-lg" />
-            Enquire Now
+            Enquire about Process Drums
           </a>
         </div>
         <div class="bg-surface-container-low rounded-xl h-72 flex items-center justify-center shadow-sm border border-border-gray order-1 lg:order-2 overflow-hidden relative">
@@ -75,7 +75,7 @@ import Layout from "../layouts/Layout.astro";
         </div>
       </div>
 
-      <div class="card-pop grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-10 items-center p-6 md:p-10">
+      <div id="ms-tie-rods" class="card-pop grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-10 items-center p-6 md:p-10 scroll-mt-32">
         <div class="bg-surface-container-low rounded-xl h-72 flex items-center justify-center shadow-sm border border-border-gray overflow-hidden relative">
           <picture><source srcset="/images/actual/M.S_Tie_Rods.webp" type="image/webp"><img src="/images/actual/M.S_Tie_Rods.jpg" alt="M.S Tie Rods" class="absolute inset-0 w-full h-full object-cover text-transparent"  loading="lazy" width="770" height="620" /></picture>
           
@@ -90,12 +90,12 @@ import Layout from "../layouts/Layout.astro";
           </p>
           <a href="/contact?product=ms-tie-rod" class="inline-flex items-center gap-2 bg-success-green text-white text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary transition-[background-color,transform,scale] duration-200 ease-out pressable">
             <Icon name="request_quote" class="text-lg" />
-            Enquire Now
+            Enquire about M.S Tie Rods
           </a>
         </div>
       </div>
 
-      <div class="card-pop grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-10 items-center p-6 md:p-10">
+      <div id="hybrid-drums" class="card-pop grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-10 items-center p-6 md:p-10 scroll-mt-32">
         <div class="order-2 lg:order-1">
           <h2 class="text-2xl md:text-3xl font-bold text-primary mb-6">Hybrid Drums</h2>
           <p class="text-base text-on-surface-variant leading-relaxed mb-4">
@@ -106,7 +106,7 @@ import Layout from "../layouts/Layout.astro";
           </p>
           <a href="/contact?product=hybrid-drum" class="inline-flex items-center gap-2 bg-success-green text-white text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary transition-[background-color,transform,scale] duration-200 ease-out pressable">
             <Icon name="request_quote" class="text-lg" />
-            Enquire Now
+            Enquire about Hybrid Drums
           </a>
         </div>
         <div class="bg-surface-container-low rounded-xl h-72 flex items-center justify-center shadow-sm border border-border-gray order-1 lg:order-2 overflow-hidden relative">
@@ -115,7 +115,7 @@ import Layout from "../layouts/Layout.astro";
         </div>
       </div>
 
-      <div class="card-pop grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-10 items-center p-6 md:p-10">
+      <div id="export-drums" class="card-pop grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-10 items-center p-6 md:p-10 scroll-mt-32">
         <div class="bg-surface-container-low rounded-xl h-72 flex items-center justify-center shadow-sm border border-border-gray overflow-hidden relative">
           <picture><source srcset="/images/actual/Export_Quality_drum.webp 1484w, /images/actual/Export_Quality_drum-828.webp 828w" sizes="(max-width: 768px) 92vw, 400px" type="image/webp"><img src="/images/actual/Export_Quality_drum.jpg" alt="Export Drum" class="absolute inset-0 w-full h-full object-cover text-transparent"  loading="lazy" width="1484" height="1600" srcset="/images/actual/Export_Quality_drum.jpg 1484w, /images/actual/Export_Quality_drum-828.jpg 828w" sizes="(max-width: 768px) 92vw, 400px" /></picture>
           
@@ -130,12 +130,12 @@ import Layout from "../layouts/Layout.astro";
           </p>
           <a href="/contact?product=export-drum" class="inline-flex items-center gap-2 bg-success-green text-white text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary transition-[background-color,transform,scale] duration-200 ease-out pressable">
             <Icon name="request_quote" class="text-lg" />
-            Enquire Now
+            Enquire about Export Drums
           </a>
         </div>
       </div>
 
-      <div class="card-pop grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-10 items-center p-6 md:p-10">
+      <div id="refurbished-drums" class="card-pop grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-10 items-center p-6 md:p-10 scroll-mt-32">
         <div class="order-2 lg:order-1">
           <h2 class="text-2xl md:text-3xl font-bold text-primary mb-6">Refurbished Drums</h2>
           <p class="text-base text-on-surface-variant leading-relaxed mb-4">
@@ -146,7 +146,7 @@ import Layout from "../layouts/Layout.astro";
           </p>
           <a href="/contact?product=refurbished-drum" class="inline-flex items-center gap-2 bg-success-green text-white text-sm uppercase tracking-wider font-semibold px-6 py-3 rounded hover:bg-primary transition-[background-color,transform,scale] duration-200 ease-out pressable">
             <Icon name="request_quote" class="text-lg" />
-            Enquire Now
+            Enquire about Refurbished Drums
           </a>
         </div>
         <div class="bg-surface-container-low rounded-xl h-72 flex items-center justify-center shadow-sm border border-border-gray order-1 lg:order-2 overflow-hidden relative">

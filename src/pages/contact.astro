@@ -39,7 +39,7 @@ import EnquiryForm from "../components/EnquiryForm.astro";
     <div class="card-green shadow-xl">
       <div class="grid grid-cols-1 lg:grid-cols-5 rounded-[26px] overflow-hidden bg-surface-container-lowest">
         <!-- Contact Info -->
-        <div class="order-2 lg:order-1 lg:col-span-2 bg-surface-container-low p-6 md:p-10 flex flex-col justify-between">
+        <div class="order-1 lg:order-1 lg:col-span-2 bg-surface-container-low p-6 md:p-10 flex flex-col justify-between">
           <div>
             <h2 class="text-2xl font-bold text-primary mb-4">Let's Discuss Your Packaging Needs</h2>
             <p class="text-base text-on-surface-variant mb-12 leading-relaxed">
@@ -52,7 +52,7 @@ import EnquiryForm from "../components/EnquiryForm.astro";
                 </div>
                 <div>
                   <div class="text-xs uppercase tracking-wider text-outline font-semibold mb-1">Address</div>
-                  <div class="text-sm font-semibold text-primary">Plot No. F-596, M.I.A. Extension<br/>Alwar - 301030, Rajasthan</div>
+                  <div class="text-sm font-semibold text-primary">Plot No. F-596, M.I.A. Extension<br/>Alwar - 301030, Rajasthan<br/>Mon–Sat, 9:00 AM – 5:00 PM</div>
                   <div class="text-sm text-on-surface-variant mt-2">Unit 2: Plot No B-65 (A), M.I.A., Alwar-301030</div>
                 </div>
               </div>
@@ -81,13 +81,14 @@ import EnquiryForm from "../components/EnquiryForm.astro";
               </div>
             </div>
 
-            <div class="border-t border-border-gray pt-6 mt-6">
+<div class="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold mb-6"><a href="/profile" class="text-primary hover:text-primary-container underline underline-offset-4">Certificates &amp; profile</a><a href="/gallery" class="text-primary hover:text-primary-container underline underline-offset-4">Awards gallery</a></div>
+                        <div class="border-t border-border-gray pt-6 mt-6">
               <p class="text-sm text-on-surface-variant">Sister company: <a href="/cabreel" class="text-primary font-semibold hover:text-primary-container underline">Cabreel Drums</a> — separate unit, separate contact details.</p>
             </div>          </div>
         </div>
 
         <!-- Form -->
-        <div class="order-1 lg:order-2 lg:col-span-3 p-6 md:p-10">
+        <div class="order-2 lg:order-2 lg:col-span-3 p-6 md:p-10">
           <EnquiryForm formId="contact-form" statusId="form-status" trackForm="contact" />
         </div>
       </div>
