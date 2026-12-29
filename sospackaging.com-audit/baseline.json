@@ -1,0 +1,120 @@
+{
+  "captured": "2026-12-30",
+  "pages": {
+    "cabreel": {
+      "title": "Cabreel | Shree Om Sai Packaging",
+      "meta_description": "Cabreel - Precision steel cable drums, a sister company of Shree Om Sai Packaging. Based in Matsya Industrial Area, Alwar, Rajasthan.",
+      "h1": "Cabreel Drums",
+      "canonical": "https://www.sospackaging.com/cabreel",
+      "robots": "index, follow",
+      "jsonld_types": [
+        [
+          "Organization",
+          "WebSite",
+          "LocalBusiness"
+        ]
+      ]
+    },
+    "clients": {
+      "title": "Clients | Shree Om Sai Packaging",
+      "meta_description": "Shree Om Sai Packaging serves the cable industry with high-quality steel cable drums. 450–500 MT capacity, ISO 9001 &amp; ZED Gold certified.",
+      "h1": "Our Esteemed Clients",
+      "canonical": "https://www.sospackaging.com/clients",
+      "robots": "index, follow",
+      "jsonld_types": [
+        [
+          "Organization",
+          "WebSite",
+          "LocalBusiness"
+        ]
+      ]
+    },
+    "contact": {
+      "title": "Contact Us | Shree Om Sai Packaging",
+      "meta_description": "Get in touch with Shree Om Sai Packaging. Call 0144-2881561 or email info@sospackaging.com. Located in Alwar, Rajasthan.",
+      "h1": "Contact Us",
+      "canonical": "https://www.sospackaging.com/contact",
+      "robots": "index, follow",
+      "jsonld_types": [
+        [
+          "Organization",
+          "WebSite",
+          "LocalBusiness"
+        ]
+      ]
+    },
+    "faq": {
+      "title": "FAQ | Shree Om Sai Packaging",
+      "meta_description": "Frequently asked questions about Shree Om Sai Packaging steel cable drums — MOQ, lead time, customization, export suitability, certifications, and more.",
+      "h1": "Frequently Asked Questions",
+      "canonical": "https://www.sospackaging.com/faq",
+      "robots": "index, follow",
+      "jsonld_types": [
+        [
+          "Organization",
+          "WebSite",
+          "LocalBusiness"
+        ],
+        [
+          "FAQPage"
+        ]
+      ]
+    },
+    "gallery": {
+      "title": "Gallery | Shree Om Sai Packaging",
+      "meta_description": "Shree Om Sai Packaging — ISO 9001 &amp; ZED Gold certified steel cable drum manufacturer. Explore our awards, initiatives, ELECRAMA exhibitions, China visit, CSR tree plantation, health &amp; safety p",
+      "h1": "Gallery",
+      "canonical": "https://www.sospackaging.com/gallery",
+      "robots": "index, follow",
+      "jsonld_types": [
+        [
+          "Organization",
+          "WebSite",
+          "LocalBusiness"
+        ]
+      ]
+    },
+    "home": {
+      "title": "Shree Om Sai Packaging | Steel Cable Drum Manufacturer in Alwar",
+      "meta_description": "Steel cable drum manufacturer in Alwar since 2008: corrugated steel drums, process drums and MS tie rods. ISO 9001/14001/45001 and ZED Gold certified, 450–500 MT/month.",
+      "h1": "Sustainable <span class=\"text-primary-fixed\">Steel Packaging</span> Solutions",
+      "canonical": "https://www.sospackaging.com/",
+      "robots": "index, follow",
+      "jsonld_types": [
+        [
+          "Organization",
+          "WebSite",
+          "LocalBusiness"
+        ]
+      ]
+    },
+    "products": {
+      "title": "Products | Shree Om Sai Packaging",
+      "meta_description": "Steel cable drums from Shree Om Sai Packaging, Alwar: corrugated steel cable drums, process drums, MS tie rods, hybrid, export and refurbished drums — reusable, made to specification.",
+      "h1": "Products",
+      "canonical": "https://www.sospackaging.com/products",
+      "robots": "index, follow",
+      "jsonld_types": [
+        [
+          "Organization",
+          "WebSite",
+          "LocalBusiness"
+        ]
+      ]
+    },
+    "profile": {
+      "title": "About Us | Shree Om Sai Packaging",
+      "meta_description": "Shree Om Sai Packaging - Established 2008. ISO 9001 &amp; ZED Gold certified. 450–500 MT monthly capacity. 3 units in Alwar and 1 unit in Reengus.",
+      "h1": "About Us",
+      "canonical": "https://www.sospackaging.com/profile",
+      "robots": "index, follow",
+      "jsonld_types": [
+        [
+          "Organization",
+          "WebSite",
+          "LocalBusiness"
+        ]
+      ]
+    }
+  }
+}

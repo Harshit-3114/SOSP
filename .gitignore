@@ -27,3 +27,6 @@ photo-candidates-from-web/
 
 # Reticle browser-verification session state/recordings (regenerable)
 .reticle/
+
+# SEO audit raw corpus (regenerable crawl snapshots; reports are committed)
+sospackaging.com-audit/raw/

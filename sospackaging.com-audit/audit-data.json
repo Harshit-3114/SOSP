@@ -1,0 +1,83 @@
+{
+  "meta": {
+    "domain": "sospackaging.com",
+    "url": "https://www.sospackaging.com",
+    "date": "2026-12-30",
+    "health_score": 73,
+    "scores": {
+      "technical": 82,
+      "content": 54,
+      "on_page": 76,
+      "schema": 68,
+      "performance": 93,
+      "ai_search_readiness": 74,
+      "images": 72
+    },
+    "method": "Manual equivalent of claude-seo full audit: bundled Python scripts not ported (Claude Code paths); corpus captured in raw/, Lighthouse lab desktop 99 / mobile 91, GSC owner screenshots (indexed from 2026-12-27, ~28 impressions/day by day 2).",
+    "business_type": "local-manufacturer (brick-and-mortar, B2B quote-only)"
+  },
+  "keyword_opportunities": {
+    "items": [
+      {"keyword": "steel cable drum manufacturer India", "cluster": "MFG", "intent": "Commercial", "opportunity": "High (qualitative)", "search_volume": null, "difficulty_score": null, "current_position": null, "source": "websearch", "target_url": "/"},
+      {"keyword": "steel cable drum manufacturers India", "cluster": "MFG", "intent": "Commercial", "opportunity": "Med (qualitative)", "search_volume": null, "difficulty_score": null, "current_position": null, "source": "websearch", "target_url": "/"},
+      {"keyword": "corrugated steel cable drum", "cluster": "PROD", "intent": "Commercial", "opportunity": "High (qualitative)", "search_volume": null, "difficulty_score": null, "current_position": null, "source": "websearch", "target_url": "/products/corrugated-steel-cable-drums"},
+      {"keyword": "MS corrugated steel cable drum price", "cluster": "PRICE", "intent": "Transactional", "opportunity": "High but owner-gated", "search_volume": null, "difficulty_score": null, "current_position": null, "source": "websearch", "target_url": "/products/corrugated-steel-cable-drums"},
+      {"keyword": "steel cable drum dimensions sizes chart", "cluster": "PRICE", "intent": "Informational+Commercial", "opportunity": "High but owner-gated", "search_volume": null, "difficulty_score": null, "current_position": null, "source": "websearch", "target_url": "/guides/steel-cable-drum-sizes"},
+      {"keyword": "process drum for cable industry", "cluster": "PROD", "intent": "Commercial", "opportunity": "High (qualitative)", "search_volume": null, "difficulty_score": null, "current_position": null, "source": "websearch", "target_url": "/products/process-drums"},
+      {"keyword": "MS tie rods for cable drums", "cluster": "PROD", "intent": "Commercial", "opportunity": "Med (qualitative)", "search_volume": null, "difficulty_score": null, "current_position": null, "source": "websearch", "target_url": "/products/ms-tie-rods"},
+      {"keyword": "hybrid cable drum steel PVC", "cluster": "PROD", "intent": "Commercial", "opportunity": "Med (qualitative)", "search_volume": null, "difficulty_score": null, "current_position": null, "source": "websearch", "target_url": "/products/hybrid-drums"},
+      {"keyword": "cable drum manufacturer Alwar", "cluster": "LOC", "intent": "Commercial", "opportunity": "High (qualitative)", "search_volume": null, "difficulty_score": null, "current_position": null, "source": "websearch", "target_url": "/cable-drum-manufacturer-alwar"},
+      {"keyword": "cable drum manufacturer Rajasthan", "cluster": "LOC", "intent": "Commercial", "opportunity": "Med (qualitative)", "search_volume": null, "difficulty_score": null, "current_position": null, "source": "websearch", "target_url": "/cable-drum-manufacturer-alwar"},
+      {"keyword": "wooden cable drum vs steel drum", "cluster": "COMP", "intent": "Informational to Commercial", "opportunity": "High (qualitative)", "search_volume": null, "difficulty_score": null, "current_position": null, "source": "websearch", "target_url": "/guides/steel-vs-wooden-cable-drums"},
+      {"keyword": "steel cable drum vs wooden reel price cost saving", "cluster": "PRICE", "intent": "Commercial", "opportunity": "Med, owner-gated for rupee figures", "search_volume": null, "difficulty_score": null, "current_position": null, "source": "websearch", "target_url": "/guides/steel-vs-wooden-cable-drums"},
+      {"keyword": "export steel cable drums from India", "cluster": "EXPORT", "intent": "Commercial", "opportunity": "Med (qualitative)", "search_volume": null, "difficulty_score": null, "current_position": null, "source": "websearch", "target_url": "/products/export-drums"},
+      {"keyword": "refurbished steel cable drum", "cluster": "PROD", "intent": "Commercial", "opportunity": "Med-High (qualitative)", "search_volume": null, "difficulty_score": null, "current_position": null, "source": "websearch", "target_url": "/products/refurbished-drums"},
+      {"keyword": "returnable steel cable drum programme", "cluster": "PROD", "intent": "Commercial", "opportunity": "Med (qualitative)", "search_volume": null, "difficulty_score": null, "current_position": null, "source": "websearch", "target_url": "/products/refurbished-drums#returnable"},
+      {"keyword": "steel cable reel for power cable", "cluster": "MFG", "intent": "Commercial", "opportunity": "Med (qualitative)", "search_volume": null, "difficulty_score": null, "current_position": null, "source": "websearch", "target_url": "/products/corrugated-steel-cable-drums"},
+      {"keyword": "how to choose cable drum size flange barrel width", "cluster": "INFO", "intent": "Informational", "opportunity": "Med, owner-gated for SOSP ranges", "search_volume": null, "difficulty_score": null, "current_position": null, "source": "websearch", "target_url": "/guides/steel-cable-drum-sizes"},
+      {"keyword": "reusable steel drum maintenance reuse cycles", "cluster": "INFO", "intent": "Informational", "opportunity": "Med (qualitative)", "search_volume": null, "difficulty_score": null, "current_position": null, "source": "websearch", "target_url": "/products/refurbished-drums"},
+      {"keyword": "Shree Om Sai Packaging SOSP steel cable drums", "cluster": "NAV", "intent": "Navigational", "opportunity": "Brand, excluded from clustering", "search_volume": null, "difficulty_score": null, "current_position": null, "source": "websearch", "target_url": "/"},
+      {"keyword": "Cabreel Drums steel cable drums", "cluster": "NAV", "intent": "Navigational", "opportunity": "Med with cannibalisation caution", "search_volume": null, "difficulty_score": null, "current_position": null, "source": "websearch", "target_url": "/cabreel"}
+    ]
+  },
+  "paa_and_questions": {
+    "items": [
+      {"question": "What sizes of steel cable drums are available?", "source_type": "inferred_question", "answered_on_site": false, "target_url": "/products"},
+      {"question": "What is the price of a steel cable drum in India?", "source_type": "inferred_question", "answered_on_site": false, "target_url": "/products/corrugated-steel-cable-drums"},
+      {"question": "Steel drum vs wooden drum which is better for cable packing?", "source_type": "inferred_question", "answered_on_site": false, "target_url": "/guides/steel-vs-wooden-cable-drums"},
+      {"question": "Are steel cable drums reusable or returnable?", "source_type": "inferred_question", "answered_on_site": true, "target_url": "/faq"},
+      {"question": "Are SOSP drums suitable for export and sea freight?", "source_type": "inferred_question", "answered_on_site": true, "target_url": "/faq"},
+      {"question": "What is the MOQ and lead time for steel drums?", "source_type": "inferred_question", "answered_on_site": true, "target_url": "/faq"},
+      {"question": "Can drums be made to our dimensions and load?", "source_type": "inferred_question", "answered_on_site": true, "target_url": "/faq"},
+      {"question": "Which standards do steel cable drums meet?", "source_type": "inferred_question", "answered_on_site": false, "target_url": "/products"},
+      {"question": "How many times can a steel drum be reused before refurbishment?", "source_type": "inferred_question", "answered_on_site": false, "target_url": "/products/refurbished-drums"},
+      {"question": "Cable drum manufacturer near Alwar?", "source_type": "inferred_question", "answered_on_site": false, "target_url": "/cable-drum-manufacturer-alwar"}
+    ]
+  },
+  "limitations": [
+    "WebSearch fallback only: no paid keyword tool, so every search_volume, difficulty_score and current_position is null and never estimated.",
+    "PAA questions are inferred (question-mined), not observed live PAA boxes; labelled source_type inferred_question throughout.",
+    "Bundled claude-seo Python scripts were not ported to OpenCode; crawl, render and API checks were substituted with equivalent fetches and Lighthouse CLI runs.",
+    "Backlinks: INSUFFICIENT DATA at Tier-0 (Common Crawl CDX queries timed out); discoverable mentions listed without DR/UR/anchor metrics.",
+    "Field Core Web Vitals unavailable (domain indexed 2026-12-27, no CrUX data yet); performance scores are lab Lighthouse only.",
+    "GBP manager-only signals (posts, photos, review responses, Insights) could not be verified from public data.",
+    "GSC queries mostly anonymized at current volume (~28 impressions/day); query-level demand conclusions deferred to 28-day recheck."
+  ],
+  "assistant_visibility": {
+    "llms_txt": "present (missing /terms and /privacy links)",
+    "ai_crawlers_allowed": ["* (all, via Allow: /)", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Google-Extended", "ClaudeBot"],
+    "content_signal": "absent (owner policy decision pending)",
+    "webmcp": "absent",
+    "discovery_files": "absent (correctly 404)",
+    "videoobject_schema": "absent",
+    "faq_schema": "present (FAQ rich results retired by Google 2026-05-07; retained for AEO)"
+  },
+  "fix_kit": {
+    "files": [
+      {"filename": "src/layouts/Layout.astro", "description": "Demote hasOfferCatalog/Offer/Thing stack to ItemList/ListItem/Thing; numeric geo to GBP coordinates 27.5077835, 76.6953069; openingHoursSpecification Mon-Sat 09:00-17:00 with schema.org dayOfWeek IRIs; mirror sameAs onto LocalBusiness and add GBP place URL; add alternateName SOSP to Organization."}
+    ],
+    "blocks": [
+      {"id": "localbusiness-itemlist-demotion", "language": "json", "code": "{\"@type\": \"ItemList\", \"itemListElement\": [{\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Corrugated Steel Cable Drum\"}, {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Process Drum\"}, {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"MS Tie Rod\"}, {\"@type\": \"ListItem\", \"position\": 4, \"name\": \"Hybrid Drum\"}, {\"@type\": \"ListItem\", \"position\": 5, \"name\": \"Export Drum\"}, {\"@type\": \"ListItem\", \"position\": 6, \"name\": \"Refurbished Drum\"}]}"}
+    ]
+  }
+}
