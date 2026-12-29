@@ -24,3 +24,6 @@ Thumbs.db
 # Local-only photo candidates (includes third-party product photos
 # pulled for approval; approved picks live under public/images/)
 photo-candidates-from-web/
+
+# Reticle browser-verification session state/recordings (regenerable)
+.reticle/
