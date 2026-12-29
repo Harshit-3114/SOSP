@@ -153,14 +153,14 @@ const initiatives = [
 ];
 ---
 
-<Layout title="Gallery" description="Shree Om Sai Packaging — ISO 9001 & ZED Gold certified steel cable drum manufacturer. Explore our awards, initiatives, ELECRAMA exhibitions, China visit, CSR tree plantation, health & safety programs, and facility tours." canonical="https://www.sospackaging.com/gallery">
+<Layout title="Plant Gallery, Certifications & Awards" description="Shree Om Sai Packaging — ISO 9001/14001/45001 & ZED Gold certified steel cable drum manufacturer. Explore our awards, initiatives, ELECRAMA exhibitions, China visit, CSR tree plantation, health & safety programs, and facility tours." canonical="https://www.sospackaging.com/gallery">
 
   <!-- Hero -->
   <section class="relative w-full h-[55svh] min-h-[350px] flex items-center justify-center overflow-hidden bg-primary">
     <picture class="absolute inset-0"><source srcset="/images/actual/hero_6.webp 2400w, /images/actual/hero_6-828.webp 828w" sizes="(max-width: 768px) 100vw, 1280px" type="image/webp"><img src="/images/actual/hero_6.jpg" srcset="/images/actual/hero_6.jpg 2400w, /images/actual/hero_6-828.jpg 828w" sizes="(max-width: 768px) 100vw, 1280px" width="2400" height="1800" fetchpriority="high" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover " /></picture>
     <div class="absolute inset-0 bg-gradient-to-r from-neutral-dark/80 to-primary/80"></div>
     <div class="relative z-10 text-center px-4 md:px-8 max-w-[1280px] mx-auto">
-      <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 drop-shadow-lg">Gallery</h1>
+      <h1 class="text-4xl md:text-6xl font-extrabold text-white mb-6 drop-shadow-lg">Inside SOSP: plant, certifications and awards</h1>
       <p class="text-lg md:text-xl text-surface-gray max-w-2xl mx-auto drop-shadow-md leading-relaxed">
         Our achievements, initiatives, and the moments that define us
       </p>
@@ -187,7 +187,7 @@ const initiatives = [
               loading="lazy"
               class="absolute inset-0 w-full h-full object-contain p-3 finehover:group-hover:scale-105 transition-transform duration-250 ease-in-out"
             /></picture>
-          </div>
+          </div><p class="px-3 py-2 text-center text-sm font-semibold text-primary">{award.alt.replace(/\s\d+$/, "")}</p>
         </div>
       ))}
     </div>

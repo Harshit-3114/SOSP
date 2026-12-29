@@ -29,7 +29,7 @@ const faqs = [
   },
   {
     q: "Do you offer refurbished drums?",
-    a: "Yes, we refurbish steel cable drums. Each drum undergoes thorough inspection, cleaning, and reconditioning to restore its structural integrity. Refurbished drums offer significant cost savings while supporting a circular economy.",
+    a: "Yes, we refurbish steel cable drums. Each drum undergoes thorough inspection, cleaning, and reconditioning to restore its structural integrity. Refurbished drums offer significant cost savings while supporting a circular economy. Refurbished drums also retain at least 30% of their cost when sold as scrap at end of life.",
   },
   {
     q: "Can drums be supplied on a returnable basis?",
@@ -52,6 +52,9 @@ const faqs = [
     a: "You can request a quotation by using the contact form on our website, emailing us at info@sospackaging.com, or calling us at 0144-2881561. Please provide your drum specifications, quantity, and any special requirements. We usually reply within 1 business day.",
   },
 ];
+const linkify = (s: string) => s
+  .replace("info@sospackaging.com", '<a href="mailto:info@sospackaging.com" class="font-semibold text-primary hover:text-primary-container underline underline-offset-4">info@sospackaging.com</a>')
+  .replace("0144-2881561", '<a href="tel:+911442881561" class="font-semibold text-primary hover:text-primary-container underline underline-offset-4">0144-2881561</a>');
 ---
 
 <Layout
@@ -78,7 +81,7 @@ const faqs = [
             <h2>{faq.q}</h2>
             <Icon name="expand_more" class="text-primary-container transition-transform duration-[250ms] ease-in-out group-open:rotate-180 shrink-0" />
           </summary>
-          <div class="faq-answer"><div class="overflow-hidden px-5 md:px-6 pb-5 md:pb-6"><p class="text-base text-on-surface-variant leading-relaxed">{faq.a}</p></div></div>
+          <div class="faq-answer"><div class="overflow-hidden px-5 md:px-6 pb-5 md:pb-6"><p class="text-base text-on-surface-variant leading-relaxed" set:html={linkify(faq.a)} /></div></div>
         </details>
       ))}
     </div>
