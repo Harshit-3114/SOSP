@@ -187,6 +187,16 @@ button:active {
 }
 
 
+section[id] { scroll-margin-top: 124px; }
+
+h1, h2, h3 { text-wrap: balance; }
+
+@media (pointer: fine) {
+  html { overscroll-behavior: none; }
+}
+
+.gallery-tile { content-visibility: auto; contain-intrinsic-size: auto 280px; }
+
 :focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;

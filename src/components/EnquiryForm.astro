@@ -25,7 +25,7 @@ const whatsapp = `https://wa.me/${import.meta.env.PUBLIC_WHATSAPP_NUMBER || "919
   <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
     <div>
       <label class="block text-xs uppercase text-primary font-semibold mb-2 tracking-wider" for={`${pid}-name`}>Your Name *</label>
-      <input id={`${pid}-name`} name="name" type="text" required autocomplete="name" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-[border-color,box-shadow] duration-200 ease-out" placeholder="Your name" />
+      <input id={`${pid}-name`} name="name" type="text" required autocomplete="name" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-[border-color,box-shadow] duration-200 ease-out" placeholder="Your name…" />
     </div>
     <div>
       <label class="block text-xs uppercase text-primary font-semibold mb-2 tracking-wider" for={`${pid}-email`}>Email Address *</label>
@@ -47,7 +47,7 @@ const whatsapp = `https://wa.me/${import.meta.env.PUBLIC_WHATSAPP_NUMBER || "919
 
   <div>
     <label class="block text-xs uppercase text-primary font-semibold mb-2 tracking-wider" for={`${pid}-message`}>Technical Specifications / Message <span class="text-outline font-normal normal-case">(optional)</span></label>
-    <textarea id={`${pid}-message`} name="message" rows="4" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-[border-color,box-shadow] duration-200 ease-out" placeholder="Dimensions, load capacity, quantity — anything you know helps. Skip it if you don't."></textarea>
+    <textarea id={`${pid}-message`} name="message" rows="4" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-[border-color,box-shadow] duration-200 ease-out" placeholder="Dimensions, load capacity, quantity — anything you know helps. Skip it if you don’t…"></textarea>
   </div>
 
   <details class="enquiry-details border border-border-gray rounded-lg px-4 py-3">
@@ -56,15 +56,15 @@ const whatsapp = `https://wa.me/${import.meta.env.PUBLIC_WHATSAPP_NUMBER || "919
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
       <div>
         <label class="block text-xs uppercase text-primary font-semibold mb-2 tracking-wider" for={`${pid}-company`}>Company Name <span class="text-outline font-normal normal-case">(optional)</span></label>
-        <input id={`${pid}-company`} name="company" type="text" autocomplete="organization" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-[border-color,box-shadow] duration-200 ease-out" placeholder="Your company" />
+        <input id={`${pid}-company`} name="company" type="text" autocomplete="organization" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-[border-color,box-shadow] duration-200 ease-out" placeholder="Company name…" />
       </div>
       <div>
         <label class="block text-xs uppercase text-primary font-semibold mb-2 tracking-wider" for={`${pid}-designation`}>Designation <span class="text-outline font-normal normal-case">(optional)</span></label>
-        <input id={`${pid}-designation`} name="designation" type="text" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-[border-color,box-shadow] duration-200 ease-out" placeholder="Your role" />
+        <input id={`${pid}-designation`} name="designation" type="text" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-[border-color,box-shadow] duration-200 ease-out" placeholder="Your role…" />
       </div>
       <div>
         <label class="block text-xs uppercase text-primary font-semibold mb-2 tracking-wider" for={`${pid}-phone`}>Phone <span class="text-outline font-normal normal-case">(optional)</span></label>
-        <input id={`${pid}-phone`} name="phone" type="tel" autocomplete="tel" inputmode="tel" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-[border-color,box-shadow] duration-200 ease-out" placeholder="Your phone" />
+        <input id={`${pid}-phone`} name="phone" type="tel" autocomplete="tel" inputmode="tel" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-[border-color,box-shadow] duration-200 ease-out" placeholder="+91 …" />
       </div>
       <div>
         <label class="block text-xs uppercase text-primary font-semibold mb-2 tracking-wider" for={`${pid}-contact-time`}>Preferred Contact Time <span class="text-outline font-normal normal-case">(optional)</span></label>
@@ -103,7 +103,7 @@ const whatsapp = `https://wa.me/${import.meta.env.PUBLIC_WHATSAPP_NUMBER || "919
 
   <div>
     <label class="block text-xs uppercase text-primary font-semibold mb-2 tracking-wider" for={`${pid}-attachment-link`}>Drawing / Spec Sheet Link <span class="text-outline font-normal normal-case">(optional)</span></label>
-    <input id={`${pid}-attachment-link`} name="attachment-link" type="url" inputmode="url" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-[border-color,box-shadow] duration-200 ease-out" placeholder="Paste a Google Drive / Dropbox link" />
+    <input id={`${pid}-attachment-link`} name="attachment-link" type="url" inputmode="url" class="w-full bg-surface-bright border border-border-gray rounded px-4 py-3 sm:py-4 text-base focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-primary-container transition-[border-color,box-shadow] duration-200 ease-out" placeholder="Paste a Google Drive / Dropbox link…" />
     <p class="text-xs text-outline mt-1">Link to a drawing or spec sheet — or share the file on WhatsApp after you submit.</p>
   </div>
 
@@ -215,7 +215,7 @@ const whatsapp = `https://wa.me/${import.meta.env.PUBLIC_WHATSAPP_NUMBER || "919
 
         if (form.querySelector('input[name="website"]')?.value) {
           trackResult("bot_trap");
-          showStatus("Thanks for submitting! We'll get back to you shortly.", true);
+          showStatus("Thanks for submitting! We’ll get back to you shortly.", true);
           return;
         }
 
@@ -252,7 +252,7 @@ const whatsapp = `https://wa.me/${import.meta.env.PUBLIC_WHATSAPP_NUMBER || "919
         }
 
         const originalText = btn?.textContent;
-        if (btn) { btn.disabled = true; btn.textContent = "Sending..."; btn.classList.add("blur-[2px]", "opacity-70"); }
+        if (btn) { btn.disabled = true; btn.textContent = "Sending…"; btn.classList.add("blur-[2px]", "opacity-70"); }
         if (status) status.classList.add("hidden");
         lastSubmit = now;
         const startedAt = performance.now();
@@ -271,7 +271,7 @@ const whatsapp = `https://wa.me/${import.meta.env.PUBLIC_WHATSAPP_NUMBER || "919
           } catch {}
           if (!succeeded) throw new Error("Failed");
           trackResult("success", { durationMs: Math.round(performance.now() - startedAt) });
-          showStatus("Thanks for submitting! We'll get back to you shortly.", true);
+          showStatus("Thanks for submitting! We’ll get back to you shortly.", true);
           form.reset();
           chip?.classList.add("hidden");
         } catch {

@@ -179,7 +179,7 @@ const initiatives = [
     </div>
     <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
       {awards.map((award) => (
-        <div class="pressable group card-pop rounded-xl overflow-hidden hover:shadow-lg transition-[box-shadow] duration-200 ease-out">
+        <div tabindex="0" role="button" aria-label={award.alt} class="pressable group gallery-tile cursor-pointer card-pop rounded-xl overflow-hidden hover:shadow-lg transition-[box-shadow] duration-200 ease-out">
           <div class="aspect-square bg-surface-container-low relative overflow-hidden">
             <picture><source srcset={award.src} type="image/webp"><img
               src={jpgOf(award.src)}
@@ -211,7 +211,7 @@ const initiatives = [
           {init.description && <p class="text-base text-on-surface-variant mb-6 ml-1 leading-relaxed">{init.description}</p>}
           <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
             {init.items.map((item) => (
-              <div class="pressable group card-pop rounded-xl overflow-hidden hover:shadow-lg transition-[box-shadow] duration-200 ease-out">
+              <div tabindex="0" role="button" aria-label={item.alt} class="pressable group gallery-tile cursor-pointer card-pop rounded-xl overflow-hidden hover:shadow-lg transition-[box-shadow] duration-200 ease-out">
                 {item.video ? (
                   <div class="aspect-[4/3] bg-surface-container-low relative overflow-hidden">
                     <video
@@ -345,6 +345,15 @@ const initiatives = [
         const idx = siblings.indexOf(img);
         if (idx === -1) return;
         openLightbox(siblings, idx);
+      });
+    });
+
+    document.querySelectorAll('[role="button"]').forEach((tile) => {
+      tile.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          tile.querySelector("img")?.click();
+        }
       });
     });
 
